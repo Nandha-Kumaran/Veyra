@@ -12,6 +12,7 @@ The website for Nivrelo, an AI-powered technology studio. We design and build we
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
+| `img/` | Screenshots of the EN Mathura website, shown on its Work card. |
 
 The page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
 
@@ -44,6 +45,7 @@ npx serve .
 - [ ] Move the site, booking link and email to Nivrelo addresses, then update `SITE`, `CAL_LINK` and `EMAIL` in `index.html`.
 - [ ] Add Cloudflare Web Analytics.
 - [ ] Add more client case studies as projects finish.
+- [ ] Show the clinic booking and habit tracker cards again once they have real screens (they are filtered out by `wip` in `index.html`).
 - [ ] Move to the planned Astro and Tailwind setup as the site grows.
 
 ## Author
