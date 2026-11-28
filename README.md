@@ -33,7 +33,7 @@ npx serve .
 ## Brand
 
 - **Website colours:** signal green `#5CF28A` on near-black `#0B0C0E`, used for buttons, links and "passed" states. Red `#FF5D5D` is used only when a bug is caught.
-- **Logo:** the V mark keeps the blue-violet gradient (violet `#5C29FD`, blue `#1042EB`, cyan `#00D8FA`), and the VEYRA wordmark is off-white. The logo is the only gradient on the site.
+- **Logo:** the V symbol keeps the blue-violet gradient (violet `#5C29FD`, blue `#1042EB`, cyan `#00D8FA`). In the side-by-side logo it is also the first letter of VEYRA, followed by EYRA in off-white. The stacked logo puts the V above the full name. The V is the only gradient on the site.
 - **Logo files:** the logo in `index.html` is a vector redraw of the VEYRA logo artwork, and the favicon and app icons are made from it. The full logo kit (horizontal and stacked logos in SVG and PNG, white-only and black-only versions, and a profile picture) is kept outside this repository.
 - **Fonts:** Inter Tight for headings, Inter for text and JetBrains Mono for labels and code.
 
