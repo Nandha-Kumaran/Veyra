@@ -1,8 +1,8 @@
-# VEYRA website
+# Nivrelo website
 
-The website for VEYRA, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
+The website for Nivrelo, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
 
-> **Status: live** at [veyra-automation.pages.dev](https://veyra-automation.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such.
+> **Status: live** at [veyra-automation.pages.dev](https://veyra-automation.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address, Cal.com link, email and repository names still use the old name until they move.
 
 ## What's in this repository
 
@@ -12,9 +12,8 @@ The website for VEYRA, an AI-powered technology studio. We design and build webs
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
-| `previews/qa-focused.html` | The earlier version of the site, focused only on test automation services. |
 
-Each page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
+The page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
 
 ## Run it locally
 
@@ -32,9 +31,8 @@ npx serve .
 
 ## Brand
 
-- **Website colours:** signal green `#5CF28A` on near-black `#0B0C0E`, used for buttons, links and "passed" states. Red `#FF5D5D` is used only when a bug is caught.
-- **Logo:** the V symbol keeps the blue-violet gradient (violet `#5C29FD`, blue `#1042EB`, cyan `#00D8FA`). In the side-by-side logo it is also the first letter of VEYRA, followed by EYRA in off-white. The stacked logo puts the V above the full name. The V is the only gradient on the site.
-- **Logo files:** the logo in `index.html` is a vector redraw of the VEYRA logo artwork, and the favicon and app icons are made from it. The full logo kit (horizontal and stacked logos in SVG and PNG, white-only and black-only versions, and a profile picture) is kept outside this repository.
+- **Logo:** the Nivrelo "Saffron four" symbol, three lowercase n shapes and /. in a loop, next to the nivrelo wordmark. Clockwise from top left the four parts stand for design (saffron `#FF9F1C`), build (magenta `#FF2E7A`), automate (violet `#7B4DFF`) and test (teal `#2EE6C5`). The logo in `index.html` and the favicon and app icons come from the Nivrelo logo kit, which is kept outside this repository.
+- **Website colours:** warm near-black `#0E0B0A` with off-white `#ECEBE6` text. Saffron is used for the main buttons and teal for links, highlights and "passed" states. Red `#FF5D5D` is used only when a bug is caught. Only the logo and the scroll progress bar use all four colours.
 - **Fonts:** Inter Tight for headings, Inter for text and JetBrains Mono for labels and code.
 
 ## Before launch
@@ -43,12 +41,13 @@ npx serve .
 - [x] Add the business email address.
 - [x] Add the favicon and app icons.
 - [ ] Add the LinkedIn link.
+- [ ] Move the site, booking link and email to Nivrelo addresses, then update `SITE`, `CAL_LINK` and `EMAIL` in `index.html`.
 - [ ] Add Cloudflare Web Analytics.
 - [ ] Add more client case studies as projects finish.
 - [ ] Move to the planned Astro and Tailwind setup as the site grows.
 
 ## Author
 
-Nandha Kumar, Founder of VEYRA ([@Nandha-Kumaran](https://github.com/Nandha-Kumaran)).
+Nandha Kumar, Founder of Nivrelo ([@Nandha-Kumaran](https://github.com/Nandha-Kumaran)).
 
 Author credit lives in the commit history and the project guides, not on the website.
