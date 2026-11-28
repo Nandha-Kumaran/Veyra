@@ -498,6 +498,8 @@ button{font:inherit}
 .cpane .btn[disabled]{opacity:.6;cursor:wait}
 .calw{min-height:540px;border-radius:14px;overflow:hidden;background:#0f1114}
 @media(max-width:520px){.calw{margin-inline:-18px;border-radius:10px}}
+.calw.off{min-height:0}
+.calfb{margin:0;padding:22px;color:var(--mute);font-size:15px;line-height:1.6}
 #cmail a,#fcontact a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 #cmail a:hover,#fcontact a:hover{color:var(--go)}
 /* footer */
@@ -771,7 +773,7 @@ jobs:
 <script>
 /* ---------- contact settings: fill these in to switch the brief form and booking on ---------- */
 const FORMSPREE_ID='';   // the code after formspree.io/f/ for the "VEYRA website" form
-const CAL_LINK='';       // the part after cal.com/, for example 'yourname/intro-call'
+const CAL_LINK='veyra-automation/30min';       // the part after cal.com/, for example 'yourname/intro-call'
 const EMAIL='';          // business email shown under the form and in the footer
 const LINKEDIN='';       // full LinkedIn company page link
 {
@@ -1118,10 +1120,14 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,
 /* booking: Cal.com inline embed, loaded the first time the Book a call tab opens */
 let calOn=false;
 function loadCal(){if(!CAL_LINK||calOn)return;calOn=true;
-  (function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement('script')).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==='string'){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,['initNamespace',namespace])}else p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
+  (function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];const sc=d.createElement('script');sc.src=A;sc.onerror=calFail;d.head.appendChild(sc);cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==='string'){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,['initNamespace',namespace])}else p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
   Cal('init',{origin:'https://cal.com'});
   Cal('inline',{elementOrSelector:'#calw',calLink:CAL_LINK,config:{layout:'month_view'}});
-  Cal('ui',{theme:'dark',styles:{branding:{brandColor:'#5CF28A'}},hideEventTypeDetails:false,layout:'month_view'})}
+  Cal('ui',{theme:'dark',styles:{branding:{brandColor:'#5CF28A'}},hideEventTypeDetails:false,layout:'month_view'});
+  const w=$('calw'),obs=new MutationObserver(()=>{if(w.querySelector('cal-inline,iframe')){w.classList.remove('off');w.querySelector('.calfb')?.remove();obs.disconnect()}});obs.observe(w,{childList:true,subtree:true});
+  setTimeout(calFail,12000)}
+function calFail(){const w=$('calw');if(!w||w.querySelector('cal-inline,iframe,.calfb'))return;w.classList.add('off');
+  w.insertAdjacentHTML('afterbegin','<p class="calfb">The calendar couldn’t load here, so open the booking page below to pick a time.</p>')}
 if(CAL_LINK)$('callp').innerHTML=`<p class="note">Pick a time for an intro call. Times show in your own time zone.</p><div class="calw" id="calw"></div><a class="btn" href="https://cal.com/${esc(CAL_LINK)}" target="_blank" rel="noopener" style="justify-self:start">Open the booking page <span class="ar">&nearr;</span></a>`;
 if(EMAIL||LINKEDIN)$('fcontact').innerHTML=[EMAIL?`<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`:'',LINKEDIN?`<a href="${esc(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a>`:''].filter(Boolean).join(' · ');
 if(EMAIL){$('cmail').hidden=false;$('cmail').innerHTML=`Prefer email? Write to <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.`}
