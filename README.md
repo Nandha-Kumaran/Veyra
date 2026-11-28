@@ -9,7 +9,6 @@ The website for VEYRA, an AI-powered technology studio. We design and build webs
 | Path | What it is |
 | --- | --- |
 | `index.html` | The current website. It's one long page with a scroll-driven release pipeline, services in four groups (Design, Build, Test, Grow), demo projects, how we work, FAQ and a project planner. |
-| `previews/colours.html` | Colour comparison page. A bar at the bottom switches between the brand colour options. |
 | `previews/qa-focused.html` | The earlier version of the site, focused only on test automation services. |
 
 Each page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
