@@ -32,7 +32,7 @@ npx serve .
 ## Brand
 
 - **Logo:** the Nivrelo "Saffron four" symbol, three lowercase n shapes and /. in a loop, next to the nivrelo wordmark. Clockwise from top left the four parts stand for design (saffron `#FF9F1C`), build (magenta `#FF2E7A`), automate (violet `#7B4DFF`) and test (teal `#2EE6C5`). The logo in `index.html` and the favicon and app icons come from the Nivrelo logo kit, which is kept outside this repository.
-- **Website colours:** charcoal near-black `#0B0C0E` with off-white `#ECEBE6` text. Teal `#2EE6C5`, the logo's "test" colour, is used for buttons, links and "passed" states. Red `#FF5D5D` is used only when a bug is caught. Only the logo uses all four colours.
+- **Website colours:** warm near-black `#0E0B0A` with off-white `#ECEBE6` text. Saffron is used for the main buttons and teal for links, highlights and "passed" states. Red `#FF5D5D` is used only when a bug is caught. Only the logo and the scroll progress bar use all four colours.
 - **Fonts:** Inter Tight for headings, Inter for text and JetBrains Mono for labels and code.
 
 ## Before launch
