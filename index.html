@@ -565,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 
 <section class="band alt" id="work">
   <div class="wrap">
-    <div class="rv"><h2>Work</h2><p class="lead">Demo projects we build in public to show how we work. They are not client engagements, and figures appear only once they come from real runs.</p></div>
+    <div class="rv"><h2>Work</h2><p class="lead">Showcase projects we build in public, so you can see how we work before you hire us. Figures appear only once they come from real runs.</p></div>
     <div class="filt rv" style="--i:1" role="tablist" aria-label="Filter work" id="filt"><button type="button" role="tab" aria-selected="true" data-f="all">All</button><button type="button" role="tab" aria-selected="false" data-f="web">Web</button><button type="button" role="tab" aria-selected="false" data-f="mobile">Mobile</button><button type="button" role="tab" aria-selected="false" data-f="testing">Testing</button></div>
     <div class="cases" id="cases"></div>
   </div>
@@ -655,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 <div class="modal" id="modal" hidden>
   <div class="mback" data-close></div>
   <div class="mpanel" id="mpanel" role="dialog" aria-modal="true" aria-labelledby="mTitle" data-lenis-prevent>
-    <div class="mtop"><span class="badge" id="mbadge">DEMO PROJECT</span><button class="mclose" type="button" data-close>Close &times;</button></div>
+    <div class="mtop"><span class="badge" id="mbadge">SHOWCASE PROJECT</span><button class="mclose" type="button" data-close>Close &times;</button></div>
     <div class="mb" id="mbody"></div>
   </div>
 </div>
@@ -921,19 +921,19 @@ $('fg2').insertAdjacentHTML('beforeend',practices.map((p,i)=>`<div class="fcol">
 
 /* ---------- work ---------- */
 const cases=[
-{t:'Web test automation with Playwright + TypeScript',d:'End-to-end tests for a public demo store, running across Chromium, Firefox and WebKit in parallel on GitHub Actions.',tags:['Playwright','TypeScript','GitHub Actions','Allure'],f:'web testing',art:'qaweb',badge:'DEMO PROJECT',stack:'Playwright, TypeScript, GitHub Actions, Allure',status:'Repository goes public at launch',
+{t:'Web test automation with Playwright + TypeScript',d:'End-to-end tests for a public sample store, running across Chromium, Firefox and WebKit in parallel on GitHub Actions.',tags:['Playwright','TypeScript','GitHub Actions','Allure'],f:'web testing',art:'qaweb',badge:'SHOWCASE PROJECT',stack:'Playwright, TypeScript, GitHub Actions, Allure',status:'Repository goes public at launch',
  problem:'A typical online shop, from search to checkout, with no automated checks. Every release waits on a manual regression pass, and checkout bugs reach customers first.',
  approach:['Typed page objects and fixtures, so every test reads like a user story','API calls to seed carts and log in, which keeps UI tests short and fast','Role-based locators instead of brittle CSS selectors','Retries only on known async steps, and every retry is reported'],
  arch:['Test specs','Playwright runner','GitHub Actions, 4 shards','Allure report','Pull request check'],code:[['Test','c-web-test'],['Page object','c-web-po'],['CI workflow','c-web-ci']],mets:['Full-suite run time','Pass rate over 30 runs','Flaky tests caught']},
-{t:'Mobile test automation with Java + Appium',d:'A screen-object Appium framework for a public sample Android app, running on an emulator inside CI.',tags:['Appium','Java','Android','Allure'],f:'mobile testing',art:'qamob',badge:'DEMO PROJECT',stack:'Appium 2, Java 17, JUnit 5, Allure',status:'Repository goes public at launch',
+{t:'Mobile test automation with Java + Appium',d:'A screen-object Appium framework for a public sample Android app, running on an emulator inside CI.',tags:['Appium','Java','Android','Allure'],f:'mobile testing',art:'qamob',badge:'SHOWCASE PROJECT',stack:'Appium 2, Java 17, JUnit 5, Allure',status:'Repository goes public at launch',
  problem:'A sample Android shopping app with login, catalogue, cart and profile screens, checked by hand on one device before each build.',
  approach:['Screen objects that hide locators behind readable methods','Explicit waits on visible elements, never fixed sleeps','Test data reset through the app’s API before each test','A screen recording saved for every failed test'],
  arch:['JUnit 5 tests','Appium 2 server','Android emulator in CI','Allure report','Pull request check'],code:[['Test','c-mob-test'],['Screen object','c-mob-so']],mets:['Run time per build','Screens covered','Flaky tests caught']},
-{t:'Clinic booking web app',d:'A booking app for a fictional clinic: patients pick a slot, staff manage the day. Built with Next.js and tested with Playwright from the first commit.',tags:['Next.js','TypeScript','PostgreSQL','Playwright'],f:'web',art:'clinic',badge:'DEMO · IN PROGRESS',wip:1,stack:'Next.js, TypeScript, PostgreSQL, Playwright',status:'In progress, building in public',
+{t:'Clinic booking web app',d:'A booking app for a fictional clinic: patients pick a slot, staff manage the day. Built with Next.js and tested with Playwright from the first commit.',tags:['Next.js','TypeScript','PostgreSQL','Playwright'],f:'web',art:'clinic',badge:'SHOWCASE · IN PROGRESS',wip:1,stack:'Next.js, TypeScript, PostgreSQL, Playwright',status:'In progress, building in public',
  problem:'Small clinics still take bookings by phone. Patients wait on hold, and staff juggle paper diaries and double bookings.',
  approach:['Patients book, reschedule and cancel in three taps, with reminders by email','Staff see a live day view and can block time off','Accessible, fast pages that work well on cheap phones','Playwright tests on every pull request from the first commit'],
  arch:['Next.js front end','Node.js API','PostgreSQL','Playwright tests','Cloudflare Pages'],mets:['Pages under 1 s to load','Test coverage of booking flows','Accessibility score']},
-{t:'Habit tracker mobile app',d:'A cross-platform habit tracker for iOS and Android built with React Native, with Appium tests on every build.',tags:['React Native','iOS','Android','Appium'],f:'mobile',art:'habit',badge:'DEMO · IN PROGRESS',wip:1,stack:'React Native, TypeScript, Appium, GitHub Actions',status:'In progress, building in public',
+{t:'Habit tracker mobile app',d:'A cross-platform habit tracker for iOS and Android built with React Native, with Appium tests on every build.',tags:['React Native','iOS','Android','Appium'],f:'mobile',art:'habit',badge:'SHOWCASE · IN PROGRESS',wip:1,stack:'React Native, TypeScript, Appium, GitHub Actions',status:'In progress, building in public',
  problem:'Most habit apps are cluttered. We are building a simple one to show our mobile design, build and release process end to end.',
  approach:['One codebase for iOS and Android, with native-feeling navigation','Offline first, so streaks save without a connection','Design system shared with the web app','Appium tests on emulators for every build before store release'],
  arch:['React Native app','Local storage + sync API','Appium tests in CI','App Store and Play Store builds'],mets:['App start time','Crash-free sessions','Test run time per build']}];
@@ -955,12 +955,12 @@ const tpl=id=>$(id).content.textContent;
 const modal=$('modal'),mpanel=$('mpanel'),mbody=$('mbody');let lastFocus=null,mtm=0;
 const openModal=i=>{const c=cases[i];lastFocus=document.activeElement;$('mbadge').textContent=c.badge;$('mbadge').classList.toggle('wip',!!c.wip);
   mbody.innerHTML=`<div><h2 id="mTitle">${esc(c.t)}</h2><p class="lead">${esc(c.d)}</p></div>
-  <dl class="meta"><div><dt>Stack</dt><dd>${esc(c.stack)}</dd></div><div><dt>Type</dt><dd>Demo project, not client work</dd></div><div><dt>Status</dt><dd>${esc(c.status)}</dd></div></dl>
+  <dl class="meta"><div><dt>Stack</dt><dd>${esc(c.stack)}</dd></div><div><dt>Type</dt><dd>Our own showcase project</dd></div><div><dt>Status</dt><dd>${esc(c.status)}</dd></div></dl>
   <section class="ms"><h3>${c.wip?'The idea':'The problem'}</h3><p>${esc(c.problem)}</p></section>
   <section class="ms"><h3>${c.wip?'What we’re building':'Our approach'}</h3><ul>${c.approach.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></section>
   <section class="ms"><h3>Architecture</h3><ol class="arch">${c.arch.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></section>
   ${c.code?`<section class="ms"><h3>The code</h3><div><div class="ctabs" role="tablist" aria-label="Code samples">${c.code.map((x,j)=>`<button type="button" role="tab" aria-selected="${j===0}" data-t="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div class="cbox"><button class="copy" type="button">Copy</button><pre data-lenis-prevent><code id="mcode"></code></pre></div></div></section>`:''}
-  <section class="ms"><h3>${c.wip?'What we’ll measure':'Results'}</h3><div><p>${c.wip?'We’ll publish the repository, a live demo and these numbers once they are real.':'We will publish these straight from the repository’s CI history when it goes public. No numbers until they are real.'}</p><div class="mets">${c.mets.map(x=>`<div><b>${esc(x)}</b><span>published at launch</span></div>`).join('')}</div></div></section>
+  <section class="ms"><h3>${c.wip?'What we’ll measure':'Results'}</h3><div><p>${c.wip?'We’ll publish the repository, a live version and these numbers once they are real.':'We will publish these straight from the repository’s CI history when it goes public. No numbers until they are real.'}</p><div class="mets">${c.mets.map(x=>`<div><b>${esc(x)}</b><span>published at launch</span></div>`).join('')}</div></div></section>
   <div><a class="btn go" href="#contact">Start a project like this <span class="ar">&rarr;</span></a></div>`;
   if(c.code){let cur=c.code[0][1];const show=id=>{cur=id;$('mcode').innerHTML=hl(tpl(id));$$('.ctabs button',mbody).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===id)))};show(cur);
     $$('.ctabs button',mbody).forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
@@ -1031,7 +1031,7 @@ const faq=[['Do you build products, or only test them?','Both. We design and bui
 ['Can you take over an existing website or app?','Yes. We start with a short audit of the code and tests, fix what is risky, then add features.'],
 ['How do you use AI, and is it safe?','We use AI to speed up design research, coding and test writing, and to build AI features into products. An engineer reviews everything, and we never send your code or data to an AI tool without your written approval.'],
 ['Do you work with teams outside India?','Yes. We work remotely and keep overlapping hours with teams in IST, UK and US Eastern time.'],
-['Are the projects on this site client work?','Not yet. They are demo projects we build in public, and each one is labelled that way.']];
+['What are the projects on this site?','Our own showcase projects, built in public to show how we design, build and test. Client case studies will join them as projects finish, with each client’s permission.']];
 $('faql').innerHTML=faq.map((f,i)=>`<div class="qa${i?'':' open'}"><button type="button" aria-expanded="${!i}" aria-controls="ans${i}"><span class="n">${pad2(i+1)}</span><span>${esc(f[0])}</span><span class="pl2" aria-hidden="true">+</span></button><div class="ans" id="ans${i}"><div><p>${esc(f[1])}</p></div></div></div>`).join('');
 $('faql').addEventListener('click',e=>{const b=e.target.closest('.qa>button');if(!b)return;const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
 const q=encodeURIComponent('What does VEYRA (veyra.pages.dev) do? I need a web or mobile app designed, built and tested. Would they be a good fit?');
