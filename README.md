@@ -12,7 +12,7 @@ The website for Nivrelo, an AI-powered technology studio. We design and build we
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
-| `img/` | Screenshots of the EN Mathura website, shown on its Work card. |
+| `img/` | The EN Mathura logo, shown on its Work card. |
 
 The page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
 

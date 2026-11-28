@@ -348,24 +348,20 @@ button{font:inherit}
 .case::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--go) 9%,transparent),transparent 60%);opacity:0;transition:opacity .35s}
 .case:hover::before{opacity:1}
 .art{height:clamp(210px,22vw,290px);position:relative;background:#14110f;border-bottom:1px solid var(--line);overflow:hidden}
-.w-shot{position:absolute;inset:0}
-.w-win{position:absolute;left:6%;top:max(14%,52px);width:72%;border-radius:12px;overflow:hidden;border:1px solid #3b3430;background:#1b1715;box-shadow:0 40px 70px -35px rgba(0,0,0,.9);transition:transform .9s var(--ease)}
-.w-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#241f1c;border-bottom:1px solid #2d2724}
-.w-bar i{width:8px;height:8px;border-radius:50%;background:#453e3a}
-.w-bar span{margin-left:10px;font:11px var(--mono);color:var(--mute);background:#14110f;padding:2px 12px;border-radius:999px;white-space:nowrap}
-.w-win img,.w-ph img{display:block;width:100%;height:auto}
-.w-ph{position:absolute;right:5%;top:max(30%,76px);width:21%;border-radius:24px;border:5px solid #241f1c;outline:1px solid #453e3a;overflow:hidden;background:#000;box-shadow:0 40px 70px -30px rgba(0,0,0,.95);transition:transform 1s var(--ease)}
-.case:hover .w-win{transform:translateY(-6px)}.case:hover .w-ph{transform:translateY(-12px)}
 .w-cov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px;overflow:hidden}
 .w-cov~.badge{background:#0e0b0a;color:var(--ink)}
 .w-teal{background:linear-gradient(135deg,#2ee6c5,#13a58c);color:#0e0b0a}
 .w-violet{background:linear-gradient(135deg,#7b4dff,#4b23c9);color:#fff}
+.w-gold{background:radial-gradient(120% 90% at 70% 30%,#7a1a2a,#3d0811);color:#f6dfa0}
+.w-gold img{position:absolute;right:4%;top:50%;height:92%;width:auto;transform:translateY(-50%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));transition:transform .9s var(--ease)}
+.case:hover .w-gold img{transform:translateY(-50%) scale(1.04)}
+.w-gold .w-cap{max-width:44%}
 .w-big{position:absolute;right:-2%;top:-12%;font:700 clamp(120px,14vw,190px)/1 var(--disp);letter-spacing:-.05em;opacity:.22;transition:transform .9s var(--ease)}
 .case:hover .w-big{transform:translateX(-10px)}
 .w-cap{position:relative;display:flex;flex-direction:column;gap:2px}
 .w-cap b{font:600 21px/1.2 var(--disp);letter-spacing:-.01em}
 .w-cap span{font:12.5px var(--mono);opacity:.8}
-@media(max-width:600px){.w-win{left:5%;width:76%}.w-ph{width:25%;right:4%;border-width:4px;border-radius:18px}.w-cov{padding:18px 20px}}
+@media(max-width:600px){.w-cov{padding:18px 20px}.w-cap b{font-size:17px}.w-gold img{right:0;height:78%}.w-gold .w-cap{max-width:50%}}
 .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}
 .case:hover .art svg{transform:scale(1.05)}
 .badge{position:absolute;top:16px;left:16px;z-index:2;font:600 12px var(--mono);color:var(--on-go);background:var(--go);padding:4px 10px;border-radius:6px}
@@ -1002,7 +998,7 @@ const allCases=[
 const cases=allCases.filter(c=>!c.wip);  // in-progress showcase projects stay off the page until they have real screens
 const svgMono='font-family="JetBrains Mono, monospace" font-size="11"';
 const art=k=>{
- if(k==='gold')return `<div class="w-shot"><div class="w-win"><div class="w-bar" aria-hidden="true"><i></i><i></i><i></i><span>en-mathura.pages.dev</span></div><img src="img/en-mathura-desktop.webp" width="1200" height="750" alt="EN Mathura Gold Jewellery website on a laptop" loading="lazy" decoding="async"></div><div class="w-ph"><img src="img/en-mathura-phone.webp" width="390" height="664" alt="The same website on a phone" loading="lazy" decoding="async"></div></div>`;
+ if(k==='gold')return `<div class="w-cov w-gold" aria-hidden="true"><img src="img/en-mathura-logo.webp" width="600" height="600" alt="" loading="lazy" decoding="async"><div class="w-cap"><b>22K gold, priced at today’s rate</b><span>Client website · live</span></div></div>`;
  if(k==='qaweb')return `<div class="w-cov w-teal" aria-hidden="true"><div class="w-big">E2E</div><div class="w-cap"><b>Web test automation</b><span>Chromium · Firefox · WebKit · Pixel 7</span></div></div>`;
  if(k==='qamob')return `<div class="w-cov w-violet" aria-hidden="true"><div class="w-big">Appium</div><div class="w-cap"><b>Mobile test automation</b><span>Java · Android emulator in CI</span></div></div>`;
  if(k==='clinic'){let g='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const on=r===1&&c===2;g+=`<rect x="${74+c*52}" y="${86+r*24}" width="44" height="17" rx="5" style="fill:${on?'var(--go)':'#28231f'}"/>`}
