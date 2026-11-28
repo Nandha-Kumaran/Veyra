@@ -355,6 +355,11 @@ button{font:inherit}
 .ocs{all:unset;margin-top:auto;padding-top:10px;font-weight:600;cursor:pointer;color:var(--go);display:inline-flex;gap:8px;align-items:center;min-height:44px}
 .ocs::after{content:"";position:absolute;inset:0;z-index:2}
 .ocs:focus-visible{outline:2px solid var(--go);outline-offset:4px}
+.cact{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}
+.cact .ocs{margin-top:0}
+.olv{position:relative;z-index:3;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding-top:10px;font-weight:600;color:var(--ink);text-decoration:none;transition:color .25s}
+.olv:hover{color:var(--go)}
+.olv:focus-visible{outline:2px solid var(--go);outline-offset:4px}
 /* modal */
 .modal{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end}
 .modal[hidden]{display:none}
@@ -933,8 +938,8 @@ $('fg2').insertAdjacentHTML('beforeend',practices.map((p,i)=>`<div class="fcol">
 
 /* ---------- work ---------- */
 const cases=[
-{t:'EN Mathura Gold Jewellery',d:'A website for a gold jewellery shop. Every price follows today’s 22K gold rate, with a line-by-line breakdown, an old gold estimate and visit booking.',tags:['JavaScript','Cloudflare Pages','Playwright','WhatsApp'],f:'web',art:'gold',badge:'CLIENT PROJECT',client:1,feat:1,stack:'HTML, CSS, JavaScript, Cloudflare Pages Functions, Playwright',status:'Live link coming soon',
- live:'',/* the shop's live .pages.dev link goes here once the site launches */
+{t:'EN Mathura Gold Jewellery',d:'A website for a gold jewellery shop. Every price follows today’s 22K gold rate, with a line-by-line breakdown, an old gold estimate and visit booking.',tags:['JavaScript','Cloudflare Pages','Playwright','WhatsApp'],f:'web',art:'gold',badge:'CLIENT PROJECT',client:1,feat:1,stack:'HTML, CSS, JavaScript, Cloudflare Pages Functions, Playwright',status:'Live',
+ live:'https://en-mathura.pages.dev/',
  repo:'https://github.com/Nandha-Kumaran/Veyra-goldShop',
  problem:'A gold jewellery shop that buys and sells gold asked for a website that takes its sales enquiries online, with every price based on today’s 22K gold rate.',
  approach:['Every price is worked out from today’s 22K rate, with the gold value, making charge and 3% GST shown line by line','The rate comes from a market feed, and the shop can set its own board rate for the day on a PIN-protected page','An instant estimate for selling or exchanging old gold','Visit booking that follows opening hours, with enquiries sent to the shop on WhatsApp','Playwright tests for price maths, filters, forms, opening hours and accessibility at desktop and phone sizes'],
@@ -963,7 +968,7 @@ const art=k=>{
  if(k==='clinic'){let g='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const on=r===1&&c===2;g+=`<rect x="${74+c*52}" y="${86+r*24}" width="44" height="17" rx="5" style="fill:${on?'var(--go)':'#1f2328'}"/>`}
   return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet"><rect x="52" y="26" width="296" height="178" rx="12" fill="#16181c" stroke="#2a2e34"/><rect x="52" y="26" width="296" height="26" rx="12" fill="#1c1f24"/><circle cx="70" cy="39" r="4" fill="#3a3e45"/><circle cx="83" cy="39" r="4" fill="#3a3e45"/><circle cx="96" cy="39" r="4" fill="#3a3e45"/><rect x="74" y="64" width="96" height="10" rx="5" fill="#2a2e34"/><rect x="286" y="62" width="40" height="14" rx="7" fill="#2a2e34"/>${g}<text x="74" y="194" style="fill:var(--go)" ${svgMono}>Tue 10:30 booked</text></svg>`}
  return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-6 150 120)"><rect x="96" y="26" width="104" height="196" rx="20" fill="#16181c" stroke="#2a2e34"/><rect x="108" y="52" width="80" height="22" rx="6" fill="#1f2328"/><circle cx="118" cy="63" r="5" style="fill:var(--go)"/><rect x="108" y="80" width="80" height="22" rx="6" fill="#1f2328"/><circle cx="118" cy="91" r="5" style="fill:var(--go)"/><rect x="108" y="108" width="80" height="22" rx="6" fill="#1f2328"/><circle cx="118" cy="119" r="5" fill="none" style="stroke:var(--go)"/></g><g transform="rotate(5 250 120)"><rect x="200" y="22" width="104" height="196" rx="20" fill="#16181c" stroke="#2a2e34"/><circle cx="252" cy="96" r="30" fill="none" stroke="#24272d" stroke-width="8"/><circle cx="252" cy="96" r="30" fill="none" style="stroke:var(--go)" stroke-width="8" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="52" transform="rotate(-90 252 96)"/><rect x="216" y="146" width="72" height="10" rx="5" fill="#2a2e34"/><rect x="226" y="164" width="52" height="8" rx="4" fill="#2a2e34"/></g></svg>`};
-$('cases').innerHTML=cases.map((c,i)=>`<div class="cw rv${c.feat?' feat':''}" style="--i:${i%2}" data-f="${c.f}"><article class="case" data-cursor="Open"><div class="art">${art(c.art)}<span class="badge${c.wip?' wip':''}${c.client?' cl':''}">${c.badge}</span></div><div class="cb"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="tags">${tagH(c.tags)}</div><button class="ocs" type="button" data-case="${i}">${c.wip?'See the plan':'Read the case study'} <span class="ar">&rarr;</span></button></div></article></div>`).join('');
+$('cases').innerHTML=cases.map((c,i)=>`<div class="cw rv${c.feat?' feat':''}" style="--i:${i%2}" data-f="${c.f}"><article class="case" data-cursor="Open"><div class="art">${art(c.art)}<span class="badge${c.wip?' wip':''}${c.client?' cl':''}">${c.badge}</span></div><div class="cb"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="tags">${tagH(c.tags)}</div><div class="cact"><button class="ocs" type="button" data-case="${i}">${c.wip?'See the plan':'Read the case study'} <span class="ar">&rarr;</span></button>${c.live?`<a class="olv" href="${esc(c.live)}" target="_blank" rel="noopener">Visit the live site <span class="ar">&nearr;</span></a>`:''}</div></div></article></div>`).join('');
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;$$('#filt button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   $$('#cases>.cw').forEach(w=>{const show=f==='all'||w.dataset.f.split(' ').includes(f);if(show){w.hidden=false;w.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('out')))}else{w.classList.add('out');setTimeout(()=>{if(w.classList.contains('out'))w.hidden=true},300)}})});
 
