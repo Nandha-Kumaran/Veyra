@@ -2,7 +2,7 @@
 
 The website for Nivrelo, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
 
-> **Status: live** at [veyra-automation.pages.dev](https://veyra-automation.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. The studio was renamed from VEYRA to Nivrelo in November 2026. The contact email is now nivrelostudio@gmail.com. The site address, Cal.com link and repository names still use the old name until they move.
+> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
 
 ## What's in this repository
 
@@ -43,7 +43,8 @@ npx serve .
 - [x] Add the favicon and app icons.
 - [ ] Add the LinkedIn link.
 - [x] Switch the contact email to the Nivrelo address (`EMAIL` in `index.html`).
-- [ ] Move the site and booking link to Nivrelo addresses, then update `SITE` and `CAL_LINK` in `index.html`.
+- [x] Move the site to nivrelo.pages.dev (`SITE` in `index.html`, which the Ask an AI buttons use).
+- [ ] Move the booking link to a Nivrelo Cal.com address, then update `CAL_LINK` in `index.html`.
 - [ ] Add Cloudflare Web Analytics.
 - [ ] Add more client case studies as projects finish.
 - [ ] Show the clinic booking and habit tracker cards again once they have real screens (they are filtered out by `wip` in `index.html`).
