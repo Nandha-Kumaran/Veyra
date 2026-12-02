@@ -1,8 +1,8 @@
 # Nivrelo website
 
-The website for Nivrelo, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
+The website for Nivrelo, an AI-powered technology studio with a senior team. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
 
-> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
+> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
 
 ## What's in this repository
 
@@ -13,8 +13,11 @@ The website for Nivrelo, an AI-powered technology studio. We design and build we
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
 | `img/` | The EN Mathura logo, shown on its Work card. |
+| `llms.txt` | A plain summary of the studio for AI assistants: services, work, process, FAQ and contact. Linked from the footer. |
+| `robots.txt`, `sitemap.xml` | Let search engines and AI crawlers read the site and find the page. |
+| `scripts/prerender.js` | Writes the static copy of the page sections, the head tags and the three files above. |
 
-The page is a single HTML file with its CSS and JavaScript inside, so there is no build step. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
+The page is a single HTML file with its CSS and JavaScript inside, so there is no build step on Cloudflare. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
 
 ## Run it locally
 
@@ -23,6 +26,19 @@ Open `index.html` in a browser, or serve the folder:
 ```sh
 npx serve .
 ```
+
+## Keep the page readable for AI assistants
+
+Most sections of `index.html` (services, work, process, FAQ and the Ask an AI buttons) are drawn by the page script. Search engines and AI assistants such as ChatGPT, Claude and Perplexity usually read the HTML without running it, so a static copy of those sections sits in the HTML between `<!--pre:...-->` markers. The script redraws them for visitors, so the copy never shows on screen.
+
+After you change the services, work, process, FAQ, `SITE` or `EMAIL` in `index.html`, run the prerender script and commit what it changes:
+
+```sh
+npm i --no-save playwright && npx playwright install chromium   # first time only
+node scripts/prerender.js
+```
+
+It refreshes the static copy, the canonical link, link preview tags and structured data (JSON-LD) in the `<head>`, and `llms.txt`, `robots.txt` and `sitemap.xml`. Running it again with nothing changed leaves the files as they are, apart from the date in the sitemap, so it is safe to run whenever you are unsure.
 
 ## Deploy on Cloudflare Pages
 
@@ -45,6 +61,8 @@ npx serve .
 - [x] Switch the contact email to the Nivrelo address (`EMAIL` in `index.html`).
 - [x] Move the site to nivrelo.pages.dev (`SITE` in `index.html`, which the Ask an AI buttons use).
 - [ ] Move the booking link to a Nivrelo Cal.com address, then update `CAL_LINK` in `index.html`.
+- [x] Make every section readable for search engines and AI assistants (static copy, structured data, `llms.txt`, `robots.txt`, `sitemap.xml`).
+- [ ] Add a 1200 x 630 link preview image. Link previews use the app icon until then.
 - [ ] Add Cloudflare Web Analytics.
 - [ ] Add more client case studies as projects finish.
 - [ ] Show the clinic booking and habit tracker cards again once they have real screens (they are filtered out by `wip` in `index.html`).

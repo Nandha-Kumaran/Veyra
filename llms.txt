@@ -1,0 +1,164 @@
+# Nivrelo
+
+> Nivrelo is an AI-powered technology studio with a senior team. We design and build websites, web apps and mobile apps, and test every release automatically.
+
+Nivrelo is a growing studio with a senior team. Experienced engineers take your product from first idea to launch, and nothing ships until it passes our quality checks.
+
+- Website: https://nivrelo.pages.dev/
+- Email: nivrelostudio@gmail.com
+- Book a free 30-minute call: https://cal.com/veyra-automation/30min
+- Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.
+
+## Why clients choose Nivrelo
+
+- **Senior people on every project**: Experienced engineers lead your project from the first call to launch, so the big decisions are made by people who have done this before.
+- **Tested from the first commit**: Automated tests run on every pull request, and a release only goes live when every check passes.
+- **Engineered to last**: Clean architecture and typed code, so your product stays easy to change as it grows.
+- **Clear from start to finish**: A fixed quote after discovery, a working demo every two weeks and a reply within one working day.
+- **AI speed, human judgement**: AI speeds up research, coding and testing. An engineer reviews everything, and your code and data never go to an AI tool without your written approval.
+- **Fast, accessible and easy to find**: We build for speed, accessibility and search from day one, so people can find your product and enjoy using it.
+
+## Services
+
+### Design
+
+Research, UX and interfaces people enjoy using.
+
+- **UI/UX Design**: User flows, wireframes and polished interfaces for web and mobile, tested with real users before a line of code is written. (Figma, User research, Prototypes)
+- **Design Systems**: Reusable components, tokens and guidelines, so your product looks consistent and your team ships new screens faster. (Components, Tokens, Accessibility)
+
+### Build
+
+Websites, web apps and mobile apps, engineered to last and tested from the first commit.
+
+- **Website Development**: Fast, SEO-ready marketing sites and landing pages that your team can update without a developer. (Astro, Next.js, Headless CMS)
+- **Local Business Websites**: Websites for small shops and local businesses, with your opening hours, map, click-to-call and WhatsApp, so nearby customers can find you and get in touch. (Local SEO, Google Maps, WhatsApp)
+- **Web App Development**: Dashboards, portals and SaaS products with clean architecture, typed code and automated tests built in. (React, TypeScript, Node.js)
+- **Mobile App Development**: Cross-platform apps for iOS and Android from one codebase, released to both stores. (React Native, Flutter, iOS, Android)
+- **Backend & APIs**: Secure APIs, databases, authentication and integrations with the tools you already use. (Node.js, PostgreSQL, REST)
+
+### Test
+
+Where we started: automation that verifies every release.
+
+- **Web Test Automation**: Fast, reliable Playwright frameworks with typed page objects, fixtures and parallel runs across Chromium, Firefox and WebKit. (Playwright, TypeScript, Cross-browser)
+- **Mobile Test Automation**: Appium suites for Android and iOS that run on emulators, real devices and device clouds. (Appium, Java, Android, iOS)
+- **API & Integration Automation**: Contract, functional and integration tests that catch breaking changes between services before they reach the UI. (REST Assured, Playwright API, Contracts)
+- **Regression Test Automation**: A regression pack that runs on every pull request, sharded for speed, so releases stop waiting on manual cycles. (GitHub Actions, Jenkins, Sharding)
+- **QA Audit & Assessment**: A one-week review of your tests, pipeline and flaky failures, ending in a written, prioritised roadmap. (Audit, Roadmap, From ₹15,000)
+- **AI-Assisted Test Generation**: AI drafts test cases and scripts from your specs and user flows. Our engineers review and harden every one. (LLMs, Human-reviewed, Playwright)
+
+### Grow
+
+AI features, cloud and performance after launch.
+
+- **AI Integrations**: Assistants, smart search and workflow automation built on modern AI models, with guardrails and a human in the loop. (LLMs, RAG, Automation)
+- **Cloud & DevOps**: CI/CD pipelines, hosting and monitoring, so every change deploys safely and can be rolled back in seconds. (GitHub Actions, Docker, Cloudflare)
+- **SEO & Performance**: Core Web Vitals, technical SEO and analytics that help people find you and stay. (Core Web Vitals, Technical SEO, Analytics)
+
+## Work
+
+Each project is labelled as client work or as one of our own showcase projects, which we build in public.
+
+### EN Mathura Gold Jewellery
+
+Client project. Status: Live.
+
+A website for a gold jewellery shop. Every price follows today’s 22K gold rate, with a line-by-line breakdown, an old gold estimate and visit booking.
+
+- Stack: HTML, CSS, JavaScript, Cloudflare Pages Functions, Playwright
+- Live site: https://en-mathura.pages.dev/
+- Code: https://github.com/Nandha-Kumaran/Veyra-goldShop
+- The brief: A gold jewellery shop that buys and sells gold asked for a website that takes its sales enquiries online, with every price based on today’s 22K gold rate.
+- Our approach:
+  - Every price is worked out from today’s 22K rate, with the gold value, making charge and 3% GST shown line by line
+  - The rate comes from a market feed, and the shop can set its own board rate for the day on a PIN-protected page
+  - An instant estimate for selling or exchanging old gold
+  - Visit booking that follows opening hours, with enquiries sent to the shop on WhatsApp
+  - Playwright tests for price maths, filters, forms, opening hours and accessibility at desktop and phone sizes
+
+### Web test automation with Playwright + TypeScript
+
+Our own showcase project. Status: Repository goes public at launch.
+
+End-to-end tests for a public sample store, running across Chromium, Firefox and WebKit in parallel on GitHub Actions.
+
+- Stack: Playwright, TypeScript, GitHub Actions, Allure
+- The problem: A typical online shop, from search to checkout, with no automated checks. Every release waits on a manual regression pass, and checkout bugs reach customers first.
+- Our approach:
+  - Typed page objects and fixtures, so every test reads like a user story
+  - API calls to seed carts and log in, which keeps UI tests short and fast
+  - Role-based locators instead of brittle CSS selectors
+  - Retries only on known async steps, and every retry is reported
+
+### Mobile test automation with Java + Appium
+
+Our own showcase project. Status: Repository goes public at launch.
+
+A screen-object Appium framework for a public sample Android app, running on an emulator inside CI.
+
+- Stack: Appium 2, Java 17, JUnit 5, Allure
+- The problem: A sample Android shopping app with login, catalogue, cart and profile screens, checked by hand on one device before each build.
+- Our approach:
+  - Screen objects that hide locators behind readable methods
+  - Explicit waits on visible elements, never fixed sleeps
+  - Test data reset through the app’s API before each test
+  - A screen recording saved for every failed test
+
+## How we work
+
+### New product
+
+1. **Discover** (1 to 2 weeks, fixed quote after discovery): We map your goals, users and scope, then give you a fixed quote and a delivery plan. You get: Scope and estimate, User flows, Technical plan.
+2. **Design** (2 to 4 weeks): Wireframes, UI design and a clickable prototype you can put in front of real users. You get: Clickable prototype, UI design, Design system.
+3. **Build and test** (6 to 12 weeks): Two-week sprints with automated tests on every pull request and a working demo at the end of each sprint. You get: Web or mobile app, Automated test suite, Staging environment.
+4. **Launch and grow** (Ongoing): We launch on the web and app stores, monitor everything and keep improving with new features and AI. You get: Store and web launch, Monitoring and support, Monthly improvements.
+
+### Test automation
+
+1. **Audit** (About 1 week, from ₹15,000): We review your tests, pipeline and flaky-failure history, then hand over a written report and a prioritised plan. You get: Written audit report, Flaky tests and their causes, Prioritised roadmap.
+2. **Proof of concept** (2 to 3 weeks, from ₹25,000): We automate a few of your critical flows in your own repo and CI, so you see it working on your product first. You get: Framework in your repo, 3 to 5 critical flows automated, Runs on every pull request.
+3. **Implementation** (4 to 8 weeks, quoted after the audit): We build out coverage, migrate what’s left, set up reporting and pair with your team so they can own it. You get: Full regression coverage, Allure reporting, Team handover sessions.
+4. **Retainer** (Monthly, quoted after the audit): Ongoing maintenance, tests for new features and a monthly test-health review with your team. You get: Maintenance and fixes, Tests for new features, Monthly health review.
+
+## Questions clients ask
+
+### Do you build products, or only test them?
+
+Both. We design and build websites, web apps and mobile apps, and every one ships with automated tests. Teams that already have a product can hire us for testing alone.
+
+### Who will work on my project?
+
+Senior engineers lead every project, from discovery to launch. A product designer and a QA engineer join when your project needs them, and you see a working demo every two weeks.
+
+### How do you make sure the work is high quality?
+
+Quality is part of how we build, not a phase at the end. Automated tests run on every pull request from the first commit, and a release only goes live when every check passes.
+
+### What does a website or app cost?
+
+It depends on scope, so we give a fixed quote after a free 30-minute discovery call. For testing, a QA audit starts at ₹15,000 and an automation POC at ₹25,000.
+
+### Which technologies do you use?
+
+React, Next.js and Astro for the web, React Native or Flutter for mobile, Node.js for backends, and Playwright and Appium for testing. We pick what suits your product, not what is fashionable.
+
+### Can you take over an existing website or app?
+
+Yes. We start with a short audit of the code and tests, fix what is risky, then add features.
+
+### How do you use AI, and is it safe?
+
+We use AI to speed up design research, coding and test writing, and to build AI features into products. An engineer reviews everything, and we never send your code or data to an AI tool without your written approval.
+
+### Do you work with teams outside India?
+
+Yes. We work remotely and keep overlapping hours with teams in IST, UK and US Eastern time.
+
+### What are the projects on this site?
+
+A mix of client work and our own showcase projects, and each card says which it is. The showcase projects are built in public to show how we design, build and test.
+
+## Contact
+
+Send a brief at https://nivrelo.pages.dev/#contact or email nivrelostudio@gmail.com. We reply within one working day.
