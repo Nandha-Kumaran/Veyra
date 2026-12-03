@@ -1,6 +1,6 @@
 # Nivrelo website
 
-The website for Nivrelo, an AI-powered technology studio with a senior team. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
+The website for Nivrelo, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
 
 > **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
 

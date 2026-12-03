@@ -61,8 +61,6 @@ async function readPage() {
         title: document.title,
         desc: document.querySelector('meta[name="description"]').content,
         slogan: document.querySelector('h1').textContent,
-        whyLead: document.querySelector('#why .lead').textContent,
-        why: [...document.querySelectorAll('#why .wi')].map(w => [w.querySelector('h3').textContent, w.querySelector('p').textContent]),
         html: {
           mqt: clean($('mqt').innerHTML),
           mmg: clean($('mmg').innerHTML),
@@ -146,14 +144,12 @@ function llmsTxt(out, site) {
   const d = out.data;
   const tagText = t => (t[0] === '$' ? t.slice(1) : t);
   const L = [];
-  L.push('# Nivrelo', '', `> ${out.desc}`, '', oneLine(out.whyLead), '');
+  L.push('# Nivrelo', '', `> ${out.desc}`, '', oneLine(out.slogan), '');
   L.push(`- Website: ${site}`);
   L.push(`- Email: ${d.EMAIL}`);
   if (d.CAL_LINK) L.push(`- Book a free 30-minute call: https://cal.com/${d.CAL_LINK}`);
   L.push('- Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.', '');
-  L.push('## Why clients choose Nivrelo', '');
-  out.why.forEach(([h, p]) => L.push(`- **${oneLine(h)}**: ${oneLine(p)}`));
-  L.push('', '## Services', '');
+  L.push('## Services', '');
   d.practices.forEach(p => {
     L.push(`### ${p.n}`, '', p.blurb, '');
     p.items.forEach(s => L.push(`- **${s.t}**: ${s.d} (${s.tags.map(tagText).join(', ')})`));
