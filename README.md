@@ -8,7 +8,7 @@ The website for Nivrelo, an AI-powered technology studio. We design and build we
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The website. It's one long page with a scroll-driven release pipeline, services in four groups (Design, Build, Test, Grow), client and showcase projects, how we work, FAQ, a project planner, the brief form and call booking. |
+| `index.html` | The website. It's one long page that opens on a street of small businesses lighting up with AI as you scroll, then services in four groups (Design, Build, Test, Grow), client and showcase projects, how we work, FAQ, a project planner, the brief form and call booking. |
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
@@ -49,8 +49,8 @@ It refreshes the static copy, the canonical link, link preview tags and structur
 ## Brand
 
 - **Logo:** the Nivrelo "Saffron four" symbol, three lowercase n shapes and /. in a loop, next to the nivrelo wordmark. Clockwise from top left the four parts stand for design (saffron `#FF9F1C`), build (magenta `#FF2E7A`), automate (violet `#7B4DFF`) and test (teal `#2EE6C5`). The logo in `index.html` and the favicon and app icons come from the Nivrelo logo kit, which is kept outside this repository.
-- **Website colours:** warm near-black `#0E0B0A` with off-white `#ECEBE6` text. Saffron is used for the main buttons and teal for links, highlights and "passed" states. Red `#FF5D5D` is used only when a bug is caught. Only the logo and the scroll progress bar use all four colours.
-- **Fonts:** Inter Tight for headings, Inter for text and JetBrains Mono for labels and code.
+- **Website look ("Aurora Bento"):** white rounded tiles on a pale grey canvas `#F6F6F9`, lit by soft light in the four logo colours. Text and main buttons are near-black `#0E1020`, links and kickers are violet `#5B3EF0`, and the highlight gradient runs from violet to magenta to saffron. Green `#0A7A5C` marks passed checks and red `#D1303A` is used only when a bug is caught.
+- **Fonts:** Geist for headings and text, and Geist Mono for labels, tags and numbers.
 
 ## Before launch
 

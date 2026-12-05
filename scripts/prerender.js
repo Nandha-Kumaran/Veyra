@@ -97,6 +97,7 @@ function headBlock(out, site) {
         email: d.EMAIL,
         description: out.desc,
         slogan: oneLine(out.slogan),
+        foundingDate: '2026',
         address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },
         areaServed: 'Worldwide',
         knowsAbout: d.tools,
@@ -148,6 +149,7 @@ function llmsTxt(out, site) {
   L.push(`- Website: ${site}`);
   L.push(`- Email: ${d.EMAIL}`);
   if (d.CAL_LINK) L.push(`- Book a free 30-minute call: https://cal.com/${d.CAL_LINK}`);
+  L.push('- Founded in 2026, for small businesses.');
   L.push('- Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.', '');
   L.push('## Services', '');
   d.practices.forEach(p => {
