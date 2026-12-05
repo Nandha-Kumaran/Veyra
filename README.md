@@ -57,7 +57,7 @@ It refreshes the static copy, the canonical link, link preview tags and structur
 - [x] Connect the contact form (Formspree) and booking (Cal.com).
 - [x] Add the business email address.
 - [x] Add the favicon and app icons.
-- [ ] Add the LinkedIn link.
+- [x] Add the LinkedIn link (`LINKEDIN` in `index.html`, shown in the footer). It points to the founder's profile until there is a company page.
 - [x] Switch the contact email to the Nivrelo address (`EMAIL` in `index.html`).
 - [x] Move the site to nivrelo.pages.dev (`SITE` in `index.html`, which the Ask an AI buttons use).
 - [ ] Move the booking link to a Nivrelo Cal.com address, then update `CAL_LINK` in `index.html`.
@@ -70,6 +70,6 @@ It refreshes the static copy, the canonical link, link preview tags and structur
 
 ## Author
 
-Nandha Kumar, Founder of Nivrelo ([@Nandha-Kumaran](https://github.com/Nandha-Kumaran)).
+Nandha Kumar, Founder of Nivrelo ([@Nandha-Kumaran](https://github.com/Nandha-Kumaran) on GitHub, [LinkedIn](https://www.linkedin.com/in/nandhasurya/)).
 
 Author credit lives in the commit history and the project guides, not on the website.
