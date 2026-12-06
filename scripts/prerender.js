@@ -107,7 +107,7 @@ function pricingCatalog(pz) {
       itemListElement: pz.plans.map(p => ({
         '@type': 'Offer',
         name: `${p.n} maintenance plan`,
-        description: `${p.price} a month. ${p.hrs}.`,
+        description: `${p.price} a month. Included: ${p.hrs}. First reply: ${p.reply}. Extra hours: ${p.extra}.`,
         priceSpecification: Object.assign({ '@type': 'UnitPriceSpecification', priceCurrency: 'INR', unitText: 'MONTH' }, p.from ? { minPrice: p.min } : { price: p.min }),
       })),
     },
@@ -217,8 +217,17 @@ function llmsTxt(out, site) {
     L.push('### Project packages', '');
     pz.packs.forEach(p => { L.push(`- **${p.n}** (${p.range}, ${p.time}). ${p.who}.`); p.items.forEach(x => L.push(`  - ${x}`)); });
     L.push('', '### Monthly maintenance plans', '');
-    pz.plans.forEach(p => L.push(`- **${p.n}**: ${p.price} a month, ${p.hrs.charAt(0).toLowerCase() + p.hrs.slice(1)}${p.from ? '' : ' of work a month'}`));
-    L.push('', pz.planIncl, '', '### Outside India', '', pz.usd.replace(/^Outside India\? /, ''), '');
+    const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+    pz.plans.forEach(p => L.push(`- **${p.n}**: ${p.price} a month. Included: ${lc(p.hrs)}. First reply: ${p.reply}. Extra hours: ${lc(p.extra)}.`));
+    L.push('', pz.planIncl, '');
+    (pz.planTerms || []).forEach(t => L.push(`- ${t}`));
+    L.push('');
+    if (pz.terms) {
+      L.push('### How our contracts work', '', pz.termsNote, '');
+      pz.terms.forEach(t => L.push(`- **${t[0]}**: ${t[1]}`));
+      L.push('', pz.tax, '');
+    }
+    L.push('### Outside India', '', pz.usd.replace(/^Outside India\? /, ''), '');
   }
   L.push('## Questions clients ask', '');
   d.faq.forEach(([q, a]) => L.push(`### ${q}`, '', a, ''));

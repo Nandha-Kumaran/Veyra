@@ -106,7 +106,7 @@ A screen-object Appium framework for a public sample Android app, running on an 
 
 ## Pricing
 
-Every project starts with a free 30-minute scoping call, then a fixed quote for the agreed scope. Prices are in Indian rupees.
+Every project starts with a free 30-minute scoping call, then a fixed quote for the agreed scope. Prices are in Indian rupees, before GST.
 
 ### Founding Client Program
 
@@ -147,16 +147,33 @@ You get:
 
 ### Monthly maintenance plans
 
-- **Basic**: ₹15,000 a month, up to 15 hours of work a month
-- **Growth**: ₹30,000 a month, up to 30 hours of work a month
-- **Professional**: ₹50,000 a month, up to 50 hours of work a month
-- **Enterprise**: ₹80,000+ a month, custom scope
+- **Basic**: ₹15,000 a month. Included: up to 15 hours. First reply: 2 business days. Extra hours: ₹1,200 an hour.
+- **Growth**: ₹30,000 a month. Included: up to 30 hours. First reply: 1 business day. Extra hours: ₹1,200 an hour.
+- **Professional**: ₹50,000 a month. Included: up to 50 hours. First reply: 8 business hours. Extra hours: ₹1,100 an hour.
+- **Enterprise**: ₹80,000+ a month. Included: agreed with you. First reply: 4 business hours. Extra hours: agreed with you.
 
-Every plan includes script maintenance, new test cases, regression runs, framework improvements, failure investigation and a monthly report.
+Every plan includes script maintenance, new test cases, regression runs, framework improvements, failure investigation and a monthly report with a log of the hours used.
+
+- A 3-month minimum, then month to month. After that, either side can end a plan with 30 days’ notice.
+- Billed monthly in advance. Unused hours don’t carry over, and extra hours are only worked after you approve them in writing.
+- First reply means our first written reply with a plan, within business hours (10 am to 6 pm IST, Monday to Friday). It isn’t a guaranteed time to fix.
+
+### How our contracts work
+
+The main terms of the agreement we both sign before work starts.
+
+- **A fixed price, in writing**: Every project runs on a Statement of Work that fixes the price, scope, deliverables, timeline and acceptance criteria. Anything outside it is quoted and agreed before we start it.
+- **Payment in stages**: Under ₹1 lakh: 50% to start and 50% on acceptance. ₹1 lakh and above: 40% to start, 30% at the first milestone and 30% on acceptance. Invoices are due within 7 days, and work starts once the advance is paid.
+- **Ending a project early**: Either side can end a project with 30 days’ written notice. You pay for the work done so far, and any advance for work not yet started is refunded.
+- **Your code is yours**: Once paid, you own the test code, reports and documents we make for you. Our own generic tools stay ours, and you get a free, permanent licence to use them.
+- **Confidential by default**: Confidentiality is part of every agreement. We work only in your test environments, keep credentials out of code, and return or delete your data within 15 days of the end.
+- **30 days of free fixes**: For 30 days after you accept a project, we fix anything that doesn’t meet the agreed acceptance criteria, at no charge.
+
+All prices exclude GST, which we add where it applies.
 
 ### Outside India
 
-We quote in US dollars: a proof of concept is usually $400 to $700, a framework $800 to $1,500, a Selenium migration $1,000 to $2,500 and maintenance $400 to $1,000 a month.
+We quote in US dollars: a proof of concept is usually $400 to $700, a framework $800 to $1,500, a Selenium migration $1,000 to $2,500 and maintenance $400 to $1,000 a month, with extra hours at $25 an hour.
 
 ## Questions clients ask
 
@@ -166,7 +183,11 @@ Test automation, and only that. We build Playwright and Appium test suites, move
 
 ### How much does it cost?
 
-A proof of concept starts at ₹25,000, a framework at ₹40,000, a Selenium migration at ₹40,000 and maintenance at ₹15,000 a month. We estimate the hours your scope needs, apply our rate and add a small contingency, and after a free 30-minute scoping call you get it as a fixed quote for the agreed scope.
+A proof of concept starts at ₹25,000, a framework at ₹40,000, a Selenium migration at ₹40,000 and maintenance at ₹15,000 a month. We estimate the hours your scope needs, apply our rate and add a small contingency, and after a free 30-minute scoping call you get it as a fixed quote for the agreed scope. Prices are before GST.
+
+### What will we sign?
+
+A client agreement that covers payment, confidentiality, code ownership and fixes, plus a Statement of Work for each project with its fixed price, scope, deliverables, timeline and acceptance criteria. The main terms are listed under Pricing on this page.
 
 ### What is the Founding Client Program?
 
