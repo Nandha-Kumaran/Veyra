@@ -1,21 +1,21 @@
 # Nivrelo website
 
-The website for Nivrelo, an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches users.
+The website for Nivrelo, a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and maintain tests on monthly plans.
 
-> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
+> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). In December 2026 the site moved to test automation only, with published prices. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
 
 ## What's in this repository
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The website. It's one long page that opens on the Nivrelo symbol in 3D, which comes apart into our four service groups as you scroll and snaps back together, then services in four groups (Design, Build, Test, Grow), client and showcase projects, how we work, FAQ, a project planner, the brief form and call booking. |
+| `index.html` | The website. It's one long page that opens on the Nivrelo symbol in 3D, which comes apart into our four service groups as you scroll and snaps back together, then services in four groups (Automate, Migrate, Integrate, Maintain), client and showcase projects, a simulated test run, how we work, pricing (the Founding Client Program, project packages and maintenance plans), FAQ, a project planner, the brief form and call booking. |
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
 | `404.html` | The page for a broken link: the symbol's parts drift apart around a failed test. Cloudflare Pages serves it, with a 404 status, for any address that doesn't exist. |
 | `js/nx-hero.js` | The 3D symbol at the top of the page (three.js, built from `scripts/hero3d/`). Without WebGL, with reduced motion or without JavaScript, the page shows a still image and a plain list of the four groups instead. |
 | `img/` | The EN Mathura logo, shown on its Work card, and in `img/nx/` still images of the 3D symbol for the top of the page and the 404 page. |
-| `llms.txt` | A plain summary of the studio for AI assistants: services, work, process, FAQ and contact. Linked from the footer. |
+| `llms.txt` | A plain summary of Nivrelo for AI assistants: services, work, process, pricing, FAQ and contact. Linked from the footer. |
 | `robots.txt`, `sitemap.xml` | Let search engines and AI crawlers read the site and find the page. |
 | `scripts/prerender.js` | Writes the static copy of the page sections, the head tags and the three files above. |
 | `scripts/hero3d/` | Source of `js/nx-hero.js`. To rebuild it: `npm i three esbuild`, then `npx esbuild scripts/hero3d/nx-hero.js --bundle --format=esm --minify --outfile=js/nx-hero.js`. |
@@ -32,9 +32,9 @@ npx serve .
 
 ## Keep the page readable for AI assistants
 
-Most sections of `index.html` (services, work, process, FAQ and the Ask an AI buttons) are drawn by the page script. Search engines and AI assistants such as ChatGPT, Claude and Perplexity usually read the HTML without running it, so a static copy of those sections sits in the HTML between `<!--pre:...-->` markers. The script redraws them for visitors, so the copy never shows on screen.
+Most sections of `index.html` (services, work, process, pricing, FAQ and the Ask an AI buttons) are drawn by the page script. Search engines and AI assistants such as ChatGPT, Claude and Perplexity usually read the HTML without running it, so a static copy of those sections sits in the HTML between `<!--pre:...-->` markers. The script redraws them for visitors, so the copy never shows on screen.
 
-After you change the services, work, process, FAQ, `SITE` or `EMAIL` in `index.html`, run the prerender script and commit what it changes:
+After you change the services, work, process, pricing, FAQ, `SITE` or `EMAIL` in `index.html`, run the prerender script and commit what it changes:
 
 ```sh
 npm i --no-save playwright && npx playwright install chromium   # first time only
@@ -51,7 +51,7 @@ It refreshes the static copy, the canonical link, link preview tags and structur
 
 ## Brand
 
-- **Logo:** the Nivrelo "Saffron four" symbol, three lowercase n shapes and /. in a loop, next to the nivrelo wordmark. Clockwise from top left the four parts stand for design (saffron `#FF9F1C`), build (magenta `#FF2E7A`), automate (violet `#7B4DFF`) and test (teal `#2EE6C5`). The logo in `index.html` and the favicon and app icons come from the Nivrelo logo kit, which is kept outside this repository.
+- **Logo:** the Nivrelo "Saffron four" symbol, three lowercase n shapes and /. in a loop, next to the nivrelo wordmark. On the website the four parts stand for the four things we do. Clockwise from top left: automate (saffron `#FF9F1C`), migrate (magenta `#FF2E7A`), maintain (violet `#7B4DFF`) and integrate (teal `#2EE6C5`). The logo in `index.html` and the favicon and app icons come from the Nivrelo logo kit, which is kept outside this repository.
 - **Website look ("Aurora Bento"):** white rounded tiles on a pale grey canvas `#F6F6F9`, lit by soft light in the four logo colours. Text and main buttons are near-black `#0E1020`, links and kickers are violet `#5B3EF0`, and the highlight gradient runs from violet to magenta to saffron. Green `#0A7A5C` marks passed checks and red `#D1303A` is used only when a bug is caught.
 - **Fonts:** Geist for headings and text, and Geist Mono for labels, tags and numbers.
 
@@ -67,8 +67,8 @@ It refreshes the static copy, the canonical link, link preview tags and structur
 - [x] Make every section readable for search engines and AI assistants (static copy, structured data, `llms.txt`, `robots.txt`, `sitemap.xml`).
 - [ ] Add a 1200 x 630 link preview image. Link previews use the app icon until then.
 - [ ] Add Cloudflare Web Analytics.
+- [ ] Take the Founding Client Program off the top of the page and out of the pricing section once three founding clients have signed (the `nx-kick` link and `pricing.founding` in `index.html`).
 - [ ] Add more client case studies as projects finish.
-- [ ] Show the clinic booking and habit tracker cards again once they have real screens (they are filtered out by `wip` in `index.html`).
 - [ ] Move to the planned Astro and Tailwind setup as the site grows.
 
 ## Author

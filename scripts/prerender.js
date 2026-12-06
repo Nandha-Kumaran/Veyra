@@ -2,7 +2,7 @@
 /*
   Keeps the page readable for search engines and AI assistants.
 
-  Most sections of index.html (services, work, process, FAQ, Ask an AI) are drawn by the
+  Most sections of index.html (services, work, process, pricing, FAQ, Ask an AI) are drawn by the
   page's script. Crawlers and AI assistants usually read the HTML without running scripts,
   so this tool opens the page in a headless browser and writes a static copy of those
   sections into index.html, between the <!--pre:...--> markers. The script still redraws
@@ -10,7 +10,7 @@
 
   It also writes, from the same data:
     - the canonical link, link preview tags and structured data (JSON-LD) in the <head>
-    - llms.txt, a plain summary of the studio for AI assistants
+    - llms.txt, a plain summary of Nivrelo for AI assistants
     - robots.txt and sitemap.xml
 
   Run it after editing the data in index.html:
@@ -69,6 +69,8 @@ async function readPage() {
           svl: d.practices.map(p => `<li class="svs"><h3>${esc(p.n)}</h3><p>${esc(p.blurb)}</p><ul>${p.items.map(s => `<li><b>${esc(s.t)}</b>: ${esc(s.d)} <span class="note">(${s.tags.map(tagText).map(esc).join(', ')})</span></li>`).join('')}</ul></li>`).join(''),
           cases: clean($('cases').innerHTML),
           proc: clean([...document.querySelectorAll('#proc .step')].map(e => e.outerHTML).join('')),
+          pzl: clean($('pzl').innerHTML),
+          pricing: clean($('pz').innerHTML),
           faql: clean($('faql').innerHTML),
           aib: clean($('aib').innerHTML),
           fcols: clean([...document.querySelectorAll('#fg2 .fcol')].map(e => e.outerHTML).join('')),
@@ -80,6 +82,36 @@ async function readPage() {
   } finally {
     await browser.close();
   }
+}
+
+const inr = (min, max) => Object.assign({ '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: min }, max ? { maxPrice: max } : {});
+
+function pricingCatalog(pz) {
+  if (!pz) return [];
+  return [
+    {
+      '@type': 'OfferCatalog',
+      name: pz.founding.n,
+      itemListElement: [{ '@type': 'Offer', name: pz.founding.t, description: `${pz.founding.gets.join('; ')}. ${pz.founding.ask}`, priceSpecification: inr(pz.founding.min, pz.founding.max) }],
+    },
+    {
+      '@type': 'OfferCatalog',
+      name: 'Project packages',
+      description: pz.note,
+      itemListElement: pz.packs.map(p => ({ '@type': 'Offer', name: p.n, description: `${p.who}. ${p.range}, ${p.time}. Includes: ${p.items.join('; ')}.`, priceSpecification: inr(p.min, p.max) })),
+    },
+    {
+      '@type': 'OfferCatalog',
+      name: 'Monthly maintenance plans',
+      description: pz.planIncl,
+      itemListElement: pz.plans.map(p => ({
+        '@type': 'Offer',
+        name: `${p.n} maintenance plan`,
+        description: `${p.price} a month. ${p.hrs}.`,
+        priceSpecification: Object.assign({ '@type': 'UnitPriceSpecification', priceCurrency: 'INR', unitText: 'MONTH' }, p.from ? { minPrice: p.min } : { price: p.min }),
+      })),
+    },
+  ];
 }
 
 function headBlock(out, site) {
@@ -114,7 +146,7 @@ function headBlock(out, site) {
               if (price) offer.description = price.slice(1);
               return offer;
             }),
-          })),
+          })).concat(pricingCatalog(d.pricing)),
         },
       },
       { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'Nivrelo', inLanguage: 'en', publisher: { '@id': site + '#org' } },
@@ -149,7 +181,7 @@ function llmsTxt(out, site) {
   L.push(`- Website: ${site}`);
   L.push(`- Email: ${d.EMAIL}`);
   if (d.CAL_LINK) L.push(`- Book a free 30-minute call: https://cal.com/${d.CAL_LINK}`);
-  L.push('- Founded in 2026, for small businesses.');
+  L.push('- Founded in 2026. We do test automation and only that.');
   L.push('- Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.', '');
   L.push('## Services', '');
   d.practices.forEach(p => {
@@ -169,13 +201,25 @@ function llmsTxt(out, site) {
     L.push('');
   });
   L.push('## How we work', '');
-  const tracks = { build: 'New product', qa: 'Test automation' };
+  const tracks = { new: 'New test automation', mig: 'Selenium to Playwright migration' };
   Object.entries(d.procs).forEach(([k, steps]) => {
     L.push(`### ${tracks[k] || k}`, '');
     const lower = t => t.charAt(0).toLowerCase() + t.slice(1);
     steps.forEach((s, i) => L.push(`${i + 1}. **${s[0]}** (${s[1]}${s[4] ? `, ${lower(s[4])}` : ''}): ${s[2]} You get: ${s[3].join(', ')}.`));
     L.push('');
   });
+  const pz = d.pricing;
+  if (pz) {
+    L.push('## Pricing', '', pz.note, '');
+    L.push(`### ${pz.founding.n}`, '', `${pz.founding.t.replace(/\.$/, '')}, for ${pz.founding.price}. ${pz.founding.ask}`, '', 'You get:', '');
+    pz.founding.gets.forEach(g => L.push(`- ${g}`));
+    L.push('');
+    L.push('### Project packages', '');
+    pz.packs.forEach(p => { L.push(`- **${p.n}** (${p.range}, ${p.time}). ${p.who}.`); p.items.forEach(x => L.push(`  - ${x}`)); });
+    L.push('', '### Monthly maintenance plans', '');
+    pz.plans.forEach(p => L.push(`- **${p.n}**: ${p.price} a month, ${p.hrs.charAt(0).toLowerCase() + p.hrs.slice(1)}${p.from ? '' : ' of work a month'}`));
+    L.push('', pz.planIncl, '', '### Outside India', '', pz.usd.replace(/^Outside India\? /, ''), '');
+  }
   L.push('## Questions clients ask', '');
   d.faq.forEach(([q, a]) => L.push(`### ${q}`, '', a, ''));
   L.push('## Contact', '', `Send a brief at ${site}#contact or email ${d.EMAIL}. We reply within one working day.`, '');

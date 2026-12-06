@@ -1,7 +1,7 @@
 {
   "name": "Nivrelo",
   "short_name": "Nivrelo",
-  "description": "We design, build and test software for web and mobile.",
+  "description": "Test automation for web and mobile apps.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f6f6f9",

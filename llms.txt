@@ -1,52 +1,43 @@
 # Nivrelo
 
-> Nivrelo is an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches your users.
+> Nivrelo is a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and maintain your tests every month.
 
-We design, build and test software you can ship with confidence.
+We automate your testing so you can ship with confidence.
 
 - Website: https://nivrelo.pages.dev/
 - Email: nivrelostudio@gmail.com
 - Book a free 30-minute call: https://cal.com/veyra-automation/30min
-- Founded in 2026, for small businesses.
+- Founded in 2026. We do test automation and only that.
 - Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.
 
 ## Services
 
-### Design
+### Automate
 
-Research, UX and interfaces people enjoy using.
+Playwright and Appium suites for web and mobile apps, with AI to speed up the writing.
 
-- **UI/UX Design**: User flows, wireframes and polished interfaces for web and mobile, tested with real users before a line of code is written. (Figma, User research, Prototypes)
-- **Design Systems**: Reusable components, tokens and guidelines, so your product looks consistent and your team ships new screens faster. (Components, Tokens, Accessibility)
+- **Playwright Web Automation**: Fast, reliable Playwright suites with page objects, fixtures and parallel runs across Chromium, Firefox and WebKit, written in TypeScript or JavaScript. (Playwright, TypeScript, Cross-browser, From ₹25,000)
+- **Appium Mobile Automation**: Appium suites for Android and iOS, built on screen objects and explicit waits, that run on emulators, real devices and device clouds. (Appium, Java, Android, iOS, From ₹35,000)
+- **AI-Assisted Test Automation**: AI drafts test cases and scripts from your specs and user flows, and we review and harden every one before it joins your suite. (AI drafts, Human-reviewed, Playwright, From ₹30,000)
 
-### Build
+### Migrate
 
-Websites, web apps and mobile apps, engineered to last and tested from the first commit.
+Selenium suites moved to Playwright, with no gap in coverage.
 
-- **Website Development**: Fast, SEO-ready marketing sites and landing pages that your team can update without a developer. (Astro, Next.js, Headless CMS)
-- **Local Business Websites**: Websites for small shops and local businesses, with your opening hours, map, click-to-call and WhatsApp, so nearby customers can find you and get in touch. (Local SEO, Google Maps, WhatsApp)
-- **Web App Development**: Dashboards, portals and SaaS products with clean architecture, typed code and automated tests built in. (React, TypeScript, Node.js)
-- **Mobile App Development**: Cross-platform apps for iOS and Android from one codebase, released to both stores. (React Native, Flutter, iOS, Android)
-- **Backend & APIs**: Secure APIs, databases, authentication and integrations with the tools you already use. (Node.js, PostgreSQL, REST)
+- **Selenium to Playwright Migration**: We move your Selenium suite to Playwright in stages, running both side by side, and retire each old test only once its Playwright version proves stable. (Selenium, Playwright, Staged rollout, From ₹40,000)
 
-### Test
+### Integrate
 
-Where we started: automation that verifies every release.
+Frameworks built for your product, wired into your CI/CD.
 
-- **Web Test Automation**: Fast, reliable Playwright frameworks with typed page objects, fixtures and parallel runs across Chromium, Firefox and WebKit. (Playwright, TypeScript, Cross-browser)
-- **Mobile Test Automation**: Appium suites for Android and iOS that run on emulators, real devices and device clouds. (Appium, Java, Android, iOS)
-- **API & Integration Automation**: Contract, functional and integration tests that catch breaking changes between services before they reach the UI. (REST Assured, Playwright API, Contracts)
-- **Regression Test Automation**: A regression pack that runs on every pull request, sharded for speed, so releases stop waiting on manual cycles. (GitHub Actions, Jenkins, Sharding)
-- **QA Audit & Assessment**: A one-week review of your tests, pipeline and flaky failures, ending in a written, prioritised roadmap. (Audit, Roadmap, From ₹15,000)
-- **AI-Assisted Test Generation**: AI drafts test cases and scripts from your specs and user flows. Our engineers review and harden every one. (LLMs, Human-reviewed, Playwright)
+- **Automation Framework Development**: A custom framework for your product, with page objects, reusable components, test data, screenshots on failure and Allure reports, documented so your team can own it. (Page Object Model, Allure, Documentation, From ₹40,000)
+- **CI/CD Integration**: Your suite runs on every pull request in GitHub Actions, Jenkins or GitLab CI, split across parallel jobs for speed, with reports where your team already looks. (GitHub Actions, Jenkins, GitLab CI, From ₹15,000)
 
-### Grow
+### Maintain
 
-AI features, cloud and performance after launch.
+Monthly plans that keep your suite green as your product changes.
 
-- **AI Integrations**: Assistants, smart search and workflow automation built on modern AI models, with guardrails and a human in the loop. (LLMs, RAG, Automation)
-- **Cloud & DevOps**: CI/CD pipelines, hosting and monitoring, so every change deploys safely and can be rolled back in seconds. (GitHub Actions, Docker, Cloudflare)
-- **SEO & Performance**: Core Web Vitals, technical SEO and analytics that help people find you and stay. (Core Web Vitals, Technical SEO, Analytics)
+- **Automation Maintenance**: A monthly plan with a set number of hours for script fixes, new test cases, regression runs, framework improvements and failure investigation, with a report every month. (Monthly plans, Regression runs, Reporting, From ₹15,000 a month)
 
 ## Work
 
@@ -56,7 +47,7 @@ Each project is labelled as client work or as one of our own showcase projects, 
 
 Client project. Status: Live.
 
-A website for a gold jewellery shop. Every price follows today’s 22K gold rate, with a line-by-line breakdown, an old gold estimate and visit booking.
+A website for a gold jewellery shop, with Playwright tests for its price maths, forms and opening hours. Every price follows today’s 22K gold rate.
 
 - Stack: HTML, CSS, JavaScript, Cloudflare Pages Functions, Playwright
 - Live site: https://en-mathura.pages.dev/
@@ -99,57 +90,111 @@ A screen-object Appium framework for a public sample Android app, running on an 
 
 ## How we work
 
-### New product
+### New test automation
 
-1. **Discover** (1 to 2 weeks, fixed quote after discovery): We map your goals, users and scope, then give you a fixed quote and a delivery plan. You get: Scope and estimate, User flows, Technical plan.
-2. **Design** (2 to 4 weeks): Wireframes, UI design and a clickable prototype you can put in front of real users. You get: Clickable prototype, UI design, Design system.
-3. **Build and test** (6 to 12 weeks): Two-week sprints with automated tests on every pull request and a working demo at the end of each sprint. You get: Web or mobile app, Automated test suite, Staging environment.
-4. **Launch and grow** (Ongoing): We launch on the web and app stores, monitor everything and keep improving with new features and AI. You get: Store and web launch, Monitoring and support, Monthly improvements.
+1. **Scoping call** (30 minutes, free): We look at your product, your current tests and how you release, then send a fixed quote for the agreed scope. You get: Test plan and scope, Fixed quote, Timeline.
+2. **Proof of concept** (1 to 2 weeks, from ₹25,000): We automate 10 to 15 of your key scenarios in your own repository, so you see it working on your product before you commit to more. You get: Playwright or Appium framework, 10 to 15 scenarios, Report and demo.
+3. **Framework and coverage** (3 to 10 weeks, quoted after the proof of concept): We grow the framework and the coverage, wire it into your CI/CD and hand over documentation and training, so your team can own it. You get: Custom framework, CI/CD integration, Docs and handover.
+4. **Maintenance** (Monthly, from ₹15,000 a month): We keep the suite green as your product changes, with script fixes, new tests, regression runs and a monthly report. You get: Script maintenance, New test cases, Monthly report.
 
-### Test automation
+### Selenium to Playwright migration
 
-1. **Audit** (About 1 week, from ₹15,000): We review your tests, pipeline and flaky-failure history, then hand over a written report and a prioritised plan. You get: Written audit report, Flaky tests and their causes, Prioritised roadmap.
-2. **Proof of concept** (2 to 3 weeks, from ₹25,000): We automate a few of your critical flows in your own repo and CI, so you see it working on your product first. You get: Framework in your repo, 3 to 5 critical flows automated, Runs on every pull request.
-3. **Implementation** (4 to 8 weeks, quoted after the audit): We build out coverage, migrate what’s left, set up reporting and pair with your team so they can own it. You get: Full regression coverage, Allure reporting, Team handover sessions.
-4. **Retainer** (Monthly, quoted after the audit): Ongoing maintenance, tests for new features and a monthly test-health review with your team. You get: Maintenance and fixes, Tests for new features, Monthly health review.
+1. **Scoping call** (30 minutes, free): We review your Selenium suite, flag flaky and duplicate tests, and send a migration plan with a fixed quote. You get: Suite review, Migration plan, Fixed quote.
+2. **Pilot migration** (1 to 2 weeks, from ₹40,000): We move one area of your suite to Playwright and run both suites side by side, so you can compare speed and stability. You get: Playwright framework, First tests migrated, Side-by-side report.
+3. **Full migration** (Based on suite size, quoted after the pilot): We migrate the rest in stages and retire each Selenium test once its Playwright version proves stable in CI. You get: Staged migration, CI/CD integration, Selenium retired.
+4. **Handover or maintenance** (Ongoing, from ₹15,000 a month): We train your team on the new suite, or keep it healthy for you on a monthly plan. You get: Knowledge transfer, Documentation, Optional maintenance plan.
+
+## Pricing
+
+Every project starts with a free 30-minute scoping call, then a fixed quote for the agreed scope. Prices are in Indian rupees.
+
+### Founding Client Program
+
+A paid proof of concept for our first three clients, for ₹25,000 to ₹35,000. In return, we ask to share the work as an anonymised case study, and for a testimonial if you’re happy with it.
+
+You get:
+
+- 10 to 15 automated scenarios
+- A Playwright framework in your repository
+- Execution reports with screenshots
+- Documentation
+- A final demo with your team
+
+### Project packages
+
+- **Starter Automation** (₹25,000 to ₹40,000, 1 to 2 weeks). For small startups and businesses.
+  - A basic Playwright framework
+  - 10 to 15 scenarios
+  - Login and navigation flows
+  - Basic reporting
+  - Execution documentation
+  - Knowledge transfer
+- **Professional Automation** (₹60,000 to ₹1 lakh, 3 to 5 weeks). For growing software companies.
+  - A custom framework
+  - 30 to 50 scenarios
+  - Page Object Model and reusable components
+  - Cross-browser runs
+  - Allure reports, with screenshots on failure
+  - CI/CD integration
+- **Enterprise Automation** (₹1.5 lakh to ₹3 lakh or more, 6 to 10 weeks). For established companies.
+  - Automation architecture
+  - An advanced framework
+  - 75 to 150 scenarios
+  - Parallel execution
+  - CI/CD integration and faster runs
+  - Reports, dashboards and documentation
+  - Knowledge transfer
+
+### Monthly maintenance plans
+
+- **Basic**: ₹15,000 a month, up to 15 hours of work a month
+- **Growth**: ₹30,000 a month, up to 30 hours of work a month
+- **Professional**: ₹50,000 a month, up to 50 hours of work a month
+- **Enterprise**: ₹80,000+ a month, custom scope
+
+Every plan includes script maintenance, new test cases, regression runs, framework improvements, failure investigation and a monthly report.
+
+### Outside India
+
+We quote in US dollars: a proof of concept is usually $400 to $700, a framework $800 to $1,500, a Selenium migration $1,000 to $2,500 and maintenance $400 to $1,000 a month.
 
 ## Questions clients ask
 
-### Do you build products, or only test them?
+### What does Nivrelo do?
 
-Both. We design and build websites, web apps and mobile apps, and every one ships with automated tests. Teams that already have a product can hire us for testing alone.
+Test automation, and only that. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and keep suites healthy on monthly plans.
 
-### Who will work on my project?
+### How much does it cost?
 
-Senior engineers lead every project, from discovery to launch. A product designer and a QA engineer join when your project needs them, and you see a working demo every two weeks.
+A proof of concept starts at ₹25,000, a framework at ₹40,000, a Selenium migration at ₹40,000 and maintenance at ₹15,000 a month. We estimate the hours your scope needs, apply our rate and add a small contingency, and after a free 30-minute scoping call you get it as a fixed quote for the agreed scope.
 
-### How do you make sure the work is high quality?
+### What is the Founding Client Program?
 
-Quality is part of how we build, not a phase at the end. Automated tests run on every pull request from the first commit, and a release only goes live when every check passes.
+Our first three clients get a paid proof of concept for ₹25,000 to ₹35,000: 10 to 15 automated scenarios, a Playwright framework, execution reports with screenshots, documentation and a final demo. In return we ask to share the work as an anonymised case study, and for a testimonial if you’re happy with the result.
 
-### What does a website or app cost?
+### Can you move our Selenium tests to Playwright?
 
-It depends on scope, so we give a fixed quote after a free 30-minute discovery call. For testing, a QA audit starts at ₹15,000 and an automation POC at ₹25,000.
+Yes. We migrate in stages and run both suites side by side, so you keep your coverage the whole way. Each Selenium test is retired only once its Playwright version proves stable.
 
-### Which technologies do you use?
+### Which tools and languages do you use?
 
-React, Next.js and Astro for the web, React Native or Flutter for mobile, Node.js for backends, and Playwright and Appium for testing. We pick what suits your product, not what is fashionable.
+Playwright with TypeScript or JavaScript for the web, Appium with Java for Android and iOS, Allure for reports, and GitHub Actions, Jenkins or GitLab CI for pipelines. We work in your repository and your tools.
 
-### Can you take over an existing website or app?
+### Do you test APIs, performance or security?
 
-Yes. We start with a short audit of the code and tests, fix what is risky, then add features.
+Not as separate services for now. We focus on web and mobile test automation, migrations, frameworks and maintenance, and we’ll tell you when a specialist would serve you better.
 
 ### How do you use AI, and is it safe?
 
-We use AI to speed up design research, coding and test writing, and to build AI features into products. An engineer reviews everything, and we never send your code or data to an AI tool without your written approval.
+We use AI to draft test cases and scripts faster, then review and harden every one before it joins your suite. We never send your code or data to an AI tool without your written approval.
 
 ### Do you work with teams outside India?
 
-Yes. We work remotely and keep overlapping hours with teams in IST, UK and US Eastern time.
+Yes. We work remotely and keep overlapping hours with teams in the UK and on US Eastern time. Outside India we quote in US dollars: a proof of concept is usually $400 to $700, a framework $800 to $1,500, a Selenium migration $1,000 to $2,500 and maintenance $400 to $1,000 a month.
 
 ### What are the projects on this site?
 
-A mix of client work and our own showcase projects, and each card says which it is. The showcase projects are built in public to show how we design, build and test.
+A mix of client work and our own showcase projects, and each card says which it is. EN Mathura is a client website from before we focused on test automation, with Playwright tests for its prices, forms and opening hours. The showcase projects are built in public to show how we automate tests.
 
 ## Contact
 
