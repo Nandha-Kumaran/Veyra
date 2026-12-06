@@ -669,8 +669,88 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 .hchip{white-space:nowrap}
 @media(max-width:480px){.hchip .hcx{display:none}}
 @media(prefers-reduced-motion:reduce){.mqt{justify-content:center;row-gap:14px;padding:0 4vw}.mqt>span[aria-hidden]{display:none!important}}
+
+/* reference look: a floating pill header */
+.hd{padding-top:16px}
+.hdi{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;max-width:1360px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.hdi>*{pointer-events:auto}
+.hdi>.logo{justify-self:start;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.hdi>.logo .nvl{height:23px}
+.nl{margin:0;gap:2px;padding:5px;border-radius:999px;background:rgba(226,226,236,.6);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(14,16,32,.04)}
+.nl a,.mmb{padding:8px 16px;border-radius:999px;font:500 14px var(--sans);color:#3d4155;transition:background .25s,color .25s,box-shadow .25s}
+.nl a:hover,.mmb:hover,.mmb[aria-expanded=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(14,16,32,.22)}
+.hdi>.btn.go{justify-self:end;min-height:44px;padding:0 20px;font:500 14px var(--sans);background:rgba(255,255,255,.72);color:var(--ink);border:1px solid rgba(14,16,32,.14);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hdi>.btn.go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:900px){.hdi{display:flex;gap:8px}.hdi>.logo{padding:9px 12px}.hdi>.btn.go{margin-left:auto;min-height:42px;padding:0 15px}.menu-b{min-height:42px;background:rgba(255,255,255,.78)}}
+
+/* hero: the Nivrelo symbol in 3D, made of what we do. Static by default; js/nx-hero.js adds .nx-live */
+.nx{position:relative}
+.nx-pin{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy stage" "tags tags";align-items:end;gap:28px 4vw;max-width:1360px;margin:0 auto;padding:clamp(16px,3vh,40px) max(5vw,20px) clamp(40px,7vh,72px);background:radial-gradient(46% 60% at 58% 44%,#fff,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 75%)}
+.nx-stage{grid-area:stage;position:relative;align-self:center}
+.nx-still{display:block;position:relative;z-index:1;width:min(100%,560px);height:auto;margin:0 auto}
+.nx-gl{display:none}
+.nx-shade{position:absolute;left:50%;top:88%;width:min(46%,260px);height:30px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(30,24,72,.2),rgba(30,24,72,.07) 62%,rgba(30,24,72,0));filter:blur(3px);pointer-events:none}
+.nx-copy{grid-area:copy;max-width:470px}
+.nx-kick{display:inline-flex;gap:6px;align-items:center;font:500 13px var(--sans);color:var(--go);text-decoration:none}
+.nx-kick span{display:inline-block;transition:transform .3s var(--ease)}
+.nx-kick:hover span{transform:translateX(3px)}
+.nx-copy h1{margin-top:14px;font-weight:500;font-size:clamp(32px,3vw,48px);line-height:1.06;letter-spacing:-.04em;max-width:13.5ch;color:var(--ink)}
+.nx-copy h1 b{font-weight:500}
+.nx-copy h1 b .ws>span{-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.02em}
+.nx-copy h1 b .ws:nth-of-type(1)>span{background-image:linear-gradient(100deg,#5b3ef0,#8a3fdc)}
+.nx-copy h1 b .ws:nth-of-type(2)>span{background-image:linear-gradient(100deg,#8a3fdc,#b23fca)}
+.nx-copy h1 b .ws:nth-of-type(3)>span{background-image:linear-gradient(100deg,#bd3fbe,#e0457f 55%,#d9622b)}
+.nx-sub{margin-top:14px;font-size:15px;line-height:1.5;color:var(--mute);max-width:34ch}
+.nx-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(91,62,240,.32);background:rgba(255,255,255,.6);color:#4a30d8;font:500 14.5px var(--sans);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.nx-cta:hover{background:var(--go);border-color:var(--go);color:#fff}
+.nx-cta .ar{display:inline-block;transition:transform .3s var(--ease)}
+.nx-cta:hover .ar{transform:translateX(4px)}
+.nx-hint{display:none}
+.nx-tags{grid-area:tags;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:28px;border-top:1px solid var(--line)}
+.nx-tag{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.nx-th{display:flex;align-items:center;gap:9px;font:600 16px var(--sans);letter-spacing:-.01em;transition:color .2s}
+.nx-th i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.nx-th small{font:500 11px var(--mono);color:var(--mute)}
+.nx-tp{font-size:13.5px;line-height:1.45;color:var(--mute);max-width:30ch}
+.nx-tag:hover .nx-th{color:var(--go)}
+.anim .nx-kick,.anim .nx-sub,.anim .nx-cta{opacity:0;animation:nxIn .9s var(--ease) forwards}
+.anim .nx-kick{animation-delay:1s}.anim .nx-sub{animation-delay:1.6s}.anim .nx-cta{animation-delay:1.75s}
+@keyframes nxIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(max-width:900px){
+  .nx-pin{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "copy" "tags";padding-top:4px;background:radial-gradient(70% 36% at 50% 22%,#fff,rgba(255,255,255,0) 80%)}
+  .nx-still{width:min(74vw,400px)}
+  .nx-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+}
+
+/* the live 3D version, pinned while you scroll */
+.nx-live .nx{height:250vh}
+.nx-live .nx-pin{position:sticky;top:var(--hh,70px);height:calc(100svh - var(--hh,70px));min-height:520px;max-width:none;display:block;padding:0;overflow:hidden}
+.nx-live .nx-stage{position:absolute;inset:0;align-self:stretch}
+.nx-live .nx-still{display:none}
+.nx-live .nx-gl{display:block;position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0}
+.nx-live .nx-shade{left:0;top:0;width:300px;height:36px;transform:none;opacity:0;will-change:transform}
+.nx-live .nx-copy{position:absolute;z-index:2;left:max(5vw,24px);bottom:clamp(32px,8vh,84px);will-change:opacity,transform}
+.nx-live .nx-hint{display:flex;align-items:center;gap:12px;position:absolute;z-index:2;right:max(5vw,24px);bottom:clamp(32px,8vh,84px);margin:0;font:500 12px var(--mono);letter-spacing:.02em;color:var(--mute);opacity:0}
+.nx-live .nx-hint::after{content:"";width:1px;height:30px;background:linear-gradient(var(--mute),rgba(86,91,112,0));transform-origin:top;animation:nxDrip 1.9s var(--ease) infinite}
+@keyframes nxDrip{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.nx-live .nx-tags{position:absolute;inset:0;z-index:3;display:block;padding:0;border:0;pointer-events:none}
+.nx-live .nx-tag{position:absolute;left:0;top:0;width:270px;opacity:0;visibility:hidden;pointer-events:auto}
+@media(min-width:901px){.nx-live .nx-th{font-size:18px}.nx-live .nx-tp{font-size:14.5px}}
+.nx-live .nx-tag[data-k=design],.nx-live .nx-tag[data-k=test]{align-items:flex-end;text-align:right}
+.nx-live .nx-tag[data-k=design] .nx-th,.nx-live .nx-tag[data-k=test] .nx-th{flex-direction:row-reverse}
+@media(max-width:900px){
+  .nx-live .nx{height:230vh}
+  .nx-live .nx-copy{left:20px;right:20px;bottom:24px}
+  .nx-live .nx-copy h1{font-size:clamp(28px,7.4vw,36px)}
+  .nx-live .nx-hint{display:none}
+  .nx-live .nx-tags{inset:auto 20px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .nx-live .nx-tag{position:relative;width:auto}
+  .nx-live .nx-tag[data-k]{align-items:flex-start;text-align:left}
+  .nx-live .nx-tag[data-k] .nx-th{flex-direction:row}
+}
 </style>
-<noscript><style>.scene{height:auto}.pin{position:relative;top:0;height:auto;padding-bottom:56px}</style></noscript>
+
+<link rel="modulepreload" href="js/nx-hero.js">
 </head>
 <body>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -681,7 +761,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
   <div class="hdi">
     <a class="logo" href="#top" aria-label="Nivrelo home"><svg class="nvl" viewBox="10 10 505 104" aria-hidden="true"><g transform="translate(2 2) scale(1.2)"><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(270 50 50)" fill="none" stroke="#FF9F1C" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(0 50 50)" fill="none" stroke="#FF2E7A" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(180 50 50)" fill="none" stroke="#2EE6C5" stroke-width="12"/><path d="M66 53H78L68 89H56Z M78 77H90V89H78Z" fill="#7B4DFF"/></g><path fill="currentColor" d="M164.158203125 68.458984375C164.158203125 58.529296875 169.3046875 54.109375 176.69140625 54.109375C184.138671875 54.109375 188.4375 58.650390625 188.4375 67.248046875V104.0H206.23828125V63.978515625C206.23828125 47.8125 197.458984375 38.73046875 183.8359375 38.73046875C174.6328125 38.73046875 168.154296875 42.84765625 163.85546875 50.11328125V40.0625H146.296875V104.0H164.158203125Z M216.892578125 104.0H234.75390625V40.0625H216.892578125ZM225.79296875 32.009765625C231.666015625 32.009765625 235.96484375 27.953125 235.96484375 22.50390625C235.96484375 17.0546875 231.666015625 12.998046875 225.79296875 12.998046875C219.919921875 12.998046875 215.62109375 17.0546875 215.62109375 22.50390625C215.62109375 27.953125 219.919921875 32.009765625 225.79296875 32.009765625Z M263.451171875 104.0H283.310546875L307.044921875 40.0625H288.517578125L278.103515625 71.66796875C276.58984375 76.693359375 275.076171875 81.779296875 273.623046875 86.8046875C272.169921875 81.779296875 270.65625 76.693359375 269.021484375 71.66796875L258.486328125 40.0625H239.77734375Z M312.0078125 104.0H329.869140625V69.3671875C329.869140625 59.740234375 335.2578125 54.654296875 342.583984375 54.654296875C345.611328125 54.654296875 348.94140625 54.896484375 350.2734375 54.95703125V39.759765625C348.8203125 39.69921875 347.064453125 39.638671875 345.005859375 39.638671875C336.58984375 39.638671875 331.74609375 43.271484375 329.384765625 50.9609375H329.203125V40.0625H312.0078125Z M385.44921875 105.453125C400.94921875 105.453125 413.30078125 96.61328125 415.662109375 83.8984375H399.375C397.740234375 88.86328125 392.95703125 92.072265625 385.994140625 92.072265625C376.609375 92.072265625 371.16015625 85.95703125 370.857421875 76.51171875H416.328125V71.728515625C416.328125 52.232421875 403.673828125 38.609375 384.84375 38.609375C366.498046875 38.609375 353.48046875 52.595703125 353.48046875 72.091796875C353.48046875 91.52734375 366.07421875 105.453125 385.44921875 105.453125ZM370.978515625 65.12890625C371.947265625 57.13671875 377.21484375 52.171875 385.20703125 52.171875C393.259765625 52.171875 398.587890625 57.13671875 399.49609375 65.12890625Z M441.755859375 13.78515625H423.89453125V104.0H441.755859375Z M482.017578125 105.453125C501.453125 105.453125 514.53125 92.1328125 514.53125 72.091796875C514.53125 52.05078125 501.453125 38.609375 482.017578125 38.609375C462.642578125 38.609375 449.564453125 52.05078125 449.564453125 72.091796875C449.564453125 92.1328125 462.642578125 105.453125 482.017578125 105.453125ZM482.017578125 90.982421875C473.359375 90.982421875 467.546875 83.958984375 467.546875 72.091796875C467.546875 60.1640625 473.419921875 53.080078125 482.017578125 53.080078125C490.67578125 53.080078125 496.548828125 60.1640625 496.548828125 72.091796875C496.548828125 83.958984375 490.736328125 90.982421875 482.017578125 90.982421875Z"/></svg></a>
     <nav class="nl" aria-label="Main"><button class="mmb" id="mmb" type="button" aria-expanded="false" aria-controls="mm">Services</button><a href="#work" aria-label="Work">Work</a><a href="#run" aria-label="Quality">Quality</a><a href="#process" aria-label="Process">Process</a><a href="#faq" aria-label="FAQ">FAQ</a></nav>
-    <a class="btn go mag" href="#contact">Start a project</a>
+    <a class="btn go mag" href="#contact">Start a project <span class="ar" aria-hidden="true">&rarr;</span></a>
     <button class="menu-b" id="menuB" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <div class="mm" id="mm"><div class="mmg" id="mmg"><!--pre:mmg--><div><h4>Design<sup>02</sup></h4><p>Research, UX and interfaces people enjoy using.</p><a href="#services" data-tab="0" data-svc="0">UI/UX Design</a><a href="#services" data-tab="0" data-svc="1">Design Systems</a></div><div><h4>Build<sup>05</sup></h4><p>Websites, web apps and mobile apps, engineered to last and tested from the first commit.</p><a href="#services" data-tab="1" data-svc="0">Website Development</a><a href="#services" data-tab="1" data-svc="1">Local Business Websites</a><a href="#services" data-tab="1" data-svc="2">Web App Development</a><a href="#services" data-tab="1" data-svc="3">Mobile App Development</a><a href="#services" data-tab="1" data-svc="4">Backend &amp; APIs</a></div><div><h4>Test<sup>06</sup></h4><p>Where we started: automation that verifies every release.</p><a href="#services" data-tab="2" data-svc="0">Web Test Automation</a><a href="#services" data-tab="2" data-svc="1">Mobile Test Automation</a><a href="#services" data-tab="2" data-svc="2">API &amp; Integration Automation</a><a href="#services" data-tab="2" data-svc="3">Regression Test Automation</a><a href="#services" data-tab="2" data-svc="4">QA Audit &amp; Assessment</a><a href="#services" data-tab="2" data-svc="5">AI-Assisted Test Generation</a></div><div><h4>Grow<sup>03</sup></h4><p>AI features, cloud and performance after launch.</p><a href="#services" data-tab="3" data-svc="0">AI Integrations</a><a href="#services" data-tab="3" data-svc="1">Cloud &amp; DevOps</a><a href="#services" data-tab="3" data-svc="2">SEO &amp; Performance</a></div><!--/pre:mmg--></div></div>
@@ -692,18 +772,26 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 </div>
 
 <main>
-<section class="scene" id="top" aria-label="Introduction">
-  <div class="pin" id="pin">
-    <div class="htxt" id="htxt">
-      <span class="hchip"><i></i>Founded 2026<span class="sep"></span>For small businesses<span class="sep hcx"></span><span class="hcx">Chennai, India</span></span>
-      <h1><span class="ws"><span style="--i:0">We</span></span> <span class="ws"><span style="--i:1">design,</span></span> <span class="ws"><span style="--i:2">build</span></span> <span class="ws"><span style="--i:3">and</span></span> <span class="ws"><span style="--i:4">test</span></span> <span class="ws"><span style="--i:5">software</span></span> <span class="ws"><span style="--i:6">you</span></span> <span class="ws"><span style="--i:7">can</span></span> <b><span class="ws"><span style="--i:8">ship</span></span> <span class="ws"><span style="--i:9">with</span></span> <span class="ws"><span style="--i:10">confidence.</span></span></b></h1>
-      <div class="hsub">
-        <p class="lead">Nivrelo is an AI-powered technology studio. We design and build websites, web apps and mobile apps, and test every release automatically before it reaches your users.</p>
-        <div class="acts"><a class="btn go mag" href="#contact">Start a project <span class="ar">&rarr;</span></a><a class="btn mag" href="#work">See our work</a></div>
-        <p class="hnote"><b>Free 30-minute discovery call</b> &middot; Fixed quote after discovery</p>
-      </div>
+<section class="nx" id="top" aria-label="Introduction">
+  <div class="nx-pin" id="pin">
+    <div class="nx-stage" aria-hidden="true">
+      <div class="nx-shade" id="nxShade"></div>
+      <img class="nx-still" src="img/nx/symbol.webp" alt="" width="1000" height="1000" decoding="async">
+      <canvas class="nx-gl" id="nxGl"></canvas>
     </div>
-      <div class="dev street" id="dev"><p class="stcap" id="stcap"><b>Founded in 2026</b> to bring AI to the small businesses on your street.</p><div class="stv" id="stv"><div class="sttrk" id="sttrk"><svg class="stsvg" viewBox="0 0 1200 440" aria-hidden="true"><defs><linearGradient id="stglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7de"/><stop offset="1" stop-color="#ffe0a8"/></linearGradient><radialGradient id="stspill"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient><radialGradient id="stsun"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset=".55" stop-color="#ffb3c8" stop-opacity=".35"/><stop offset="1" stop-color="#ffb3c8" stop-opacity="0"/></radialGradient><linearGradient id="stspk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3ef0"/><stop offset=".45" stop-color="#a63fd0"/><stop offset=".75" stop-color="#e0457f"/><stop offset="1" stop-color="#d9622b"/></linearGradient><radialGradient id="stspkg"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".4" stop-color="#f3c6ff" stop-opacity=".55"/><stop offset="1" stop-color="#f3c6ff" stop-opacity="0"/></radialGradient></defs><circle class="sun" cx="600" cy="250" r="230" fill="url(#stsun)"/><rect class="stpv" x="0" y="400" width="1200" height="40"/><rect class="stcb" x="0" y="400" width="1200" height="3"/><g class="shop" style="--tint:#fff0e4;--corn:#ffdcc2;--ac:#e7773a" transform="translate(12 108)"><ellipse class="spill" cx="110" cy="306" rx="132" ry="20"/><rect class="bd" x="0" y="12" width="220" height="280" rx="10"/><rect class="cn" x="-6" y="0" width="232" height="22" rx="9"/><rect class="sg" x="34" y="34" width="152" height="40" rx="11"/><text class="sgt" x="110" y="60">Bakery</text><g class="aw"><rect class="awa" x="0.0" y="86" width="27.5" height="26"/><circle class="awa" cx="13.75" cy="112" r="13.75"/><rect class="awb" x="27.5" y="86" width="27.5" height="26"/><circle class="awb" cx="41.25" cy="112" r="13.75"/><rect class="awa" x="55.0" y="86" width="27.5" height="26"/><circle class="awa" cx="68.75" cy="112" r="13.75"/><rect class="awb" x="82.5" y="86" width="27.5" height="26"/><circle class="awb" cx="96.25" cy="112" r="13.75"/><rect class="awa" x="110.0" y="86" width="27.5" height="26"/><circle class="awa" cx="123.75" cy="112" r="13.75"/><rect class="awb" x="137.5" y="86" width="27.5" height="26"/><circle class="awb" cx="151.25" cy="112" r="13.75"/><rect class="awa" x="165.0" y="86" width="27.5" height="26"/><circle class="awa" cx="178.75" cy="112" r="13.75"/><rect class="awb" x="192.5" y="86" width="27.5" height="26"/><circle class="awb" cx="206.25" cy="112" r="13.75"/></g><rect class="wn" x="16" y="136" width="124" height="132" rx="8"/><rect class="it" x="26" y="254" width="104" height="3" rx="1.5"/><ellipse class="it" cx="48" cy="245" rx="17" ry="9"/><ellipse class="it" cx="84" cy="245" rx="17" ry="9"/><rect class="it" x="104" y="224" width="26" height="30" rx="4"/><circle class="it" cx="117" cy="218" r="6"/><ellipse class="it" cx="66" cy="227" rx="15" ry="8"/><rect class="dr" x="152" y="148" width="54" height="144" rx="6"/><circle class="stkn" cx="197" cy="220.0" r="3"/><g class="stos"><rect x="158" y="160" width="42" height="17" rx="4"/><text class="o1" x="179" y="172">CLOSED</text><text class="o2" x="179" y="172">OPEN</text></g></g><g class="shop" style="--tint:#e6f6f2;--corn:#c9ece3;--ac:#19a68f" transform="translate(248 70)"><ellipse class="spill" cx="110" cy="344" rx="132" ry="20"/><rect class="bd" x="0" y="12" width="220" height="318" rx="10"/><rect class="cn" x="-6" y="0" width="232" height="22" rx="9"/><rect class="sg" x="34" y="34" width="152" height="40" rx="11"/><text class="sgt" x="110" y="60">Clinic</text><g class="aw"><rect class="awa" x="0.0" y="86" width="27.5" height="26"/><circle class="awa" cx="13.75" cy="112" r="13.75"/><rect class="awb" x="27.5" y="86" width="27.5" height="26"/><circle class="awb" cx="41.25" cy="112" r="13.75"/><rect class="awa" x="55.0" y="86" width="27.5" height="26"/><circle class="awa" cx="68.75" cy="112" r="13.75"/><rect class="awb" x="82.5" y="86" width="27.5" height="26"/><circle class="awb" cx="96.25" cy="112" r="13.75"/><rect class="awa" x="110.0" y="86" width="27.5" height="26"/><circle class="awa" cx="123.75" cy="112" r="13.75"/><rect class="awb" x="137.5" y="86" width="27.5" height="26"/><circle class="awb" cx="151.25" cy="112" r="13.75"/><rect class="awa" x="165.0" y="86" width="27.5" height="26"/><circle class="awa" cx="178.75" cy="112" r="13.75"/><rect class="awb" x="192.5" y="86" width="27.5" height="26"/><circle class="awb" cx="206.25" cy="112" r="13.75"/></g><rect class="wn" x="16" y="136" width="124" height="170" rx="8"/><circle class="it" cx="78" cy="221.0" r="30" style="opacity:.18"/><rect class="it" x="71" y="201.0" width="14" height="40" rx="3"/><rect class="it" x="58" y="214.0" width="40" height="14" rx="3"/><rect class="dr" x="152" y="148" width="54" height="182" rx="6"/><circle class="stkn" cx="197" cy="239.0" r="3"/><g class="stos"><rect x="158" y="160" width="42" height="17" rx="4"/><text class="o1" x="179" y="172">CLOSED</text><text class="o2" x="179" y="172">OPEN</text></g></g><g class="shop" style="--tint:#ffe9f1;--corn:#ffd0e1;--ac:#e0457f" transform="translate(484 98)"><ellipse class="spill" cx="110" cy="316" rx="132" ry="20"/><rect class="bd" x="0" y="12" width="220" height="290" rx="10"/><rect class="cn" x="-6" y="0" width="232" height="22" rx="9"/><rect class="sg" x="34" y="34" width="152" height="40" rx="11"/><text class="sgt" x="110" y="60">Salon</text><g class="aw"><rect class="awa" x="0.0" y="86" width="27.5" height="26"/><circle class="awa" cx="13.75" cy="112" r="13.75"/><rect class="awb" x="27.5" y="86" width="27.5" height="26"/><circle class="awb" cx="41.25" cy="112" r="13.75"/><rect class="awa" x="55.0" y="86" width="27.5" height="26"/><circle class="awa" cx="68.75" cy="112" r="13.75"/><rect class="awb" x="82.5" y="86" width="27.5" height="26"/><circle class="awb" cx="96.25" cy="112" r="13.75"/><rect class="awa" x="110.0" y="86" width="27.5" height="26"/><circle class="awa" cx="123.75" cy="112" r="13.75"/><rect class="awb" x="137.5" y="86" width="27.5" height="26"/><circle class="awb" cx="151.25" cy="112" r="13.75"/><rect class="awa" x="165.0" y="86" width="27.5" height="26"/><circle class="awa" cx="178.75" cy="112" r="13.75"/><rect class="awb" x="192.5" y="86" width="27.5" height="26"/><circle class="awb" cx="206.25" cy="112" r="13.75"/></g><rect class="wn" x="16" y="136" width="124" height="142" rx="8"/><ellipse class="it itl" cx="60" cy="201.0" rx="22" ry="28"/><rect class="it" x="96" y="230" width="26" height="8" rx="4"/><rect class="it" x="104" y="238" width="10" height="26" rx="3"/><rect class="it" x="26" y="264" width="104" height="3" rx="1.5"/><rect class="dr" x="152" y="148" width="54" height="154" rx="6"/><circle class="stkn" cx="197" cy="225.0" r="3"/><g class="stos"><rect x="158" y="160" width="42" height="17" rx="4"/><text class="o1" x="179" y="172">CLOSED</text><text class="o2" x="179" y="172">OPEN</text></g></g><g class="shop" style="--tint:#f1ecff;--corn:#e0d6ff;--ac:#6a4cff" transform="translate(720 48)"><ellipse class="spill" cx="110" cy="366" rx="132" ry="20"/><rect class="bd" x="0" y="12" width="220" height="340" rx="10"/><rect class="cn" x="-6" y="0" width="232" height="22" rx="9"/><rect class="sg" x="34" y="34" width="152" height="40" rx="11"/><text class="sgt" x="110" y="60">Jewellery</text><g class="aw"><rect class="awa" x="0.0" y="86" width="27.5" height="26"/><circle class="awa" cx="13.75" cy="112" r="13.75"/><rect class="awb" x="27.5" y="86" width="27.5" height="26"/><circle class="awb" cx="41.25" cy="112" r="13.75"/><rect class="awa" x="55.0" y="86" width="27.5" height="26"/><circle class="awa" cx="68.75" cy="112" r="13.75"/><rect class="awb" x="82.5" y="86" width="27.5" height="26"/><circle class="awb" cx="96.25" cy="112" r="13.75"/><rect class="awa" x="110.0" y="86" width="27.5" height="26"/><circle class="awa" cx="123.75" cy="112" r="13.75"/><rect class="awb" x="137.5" y="86" width="27.5" height="26"/><circle class="awb" cx="151.25" cy="112" r="13.75"/><rect class="awa" x="165.0" y="86" width="27.5" height="26"/><circle class="awa" cx="178.75" cy="112" r="13.75"/><rect class="awb" x="192.5" y="86" width="27.5" height="26"/><circle class="awb" cx="206.25" cy="112" r="13.75"/></g><rect class="wn" x="16" y="136" width="124" height="192" rx="8"/><path class="it itl" d="M44 210.0 Q78 254.0 112 210.0"/><path class="it" d="M78 236.0 l9 -9 l-4 -6 h-10 l-4 6 Z"/><circle class="it itl" cx="78" cy="302" r="9"/><rect class="it" x="26" y="314" width="104" height="3" rx="1.5"/><rect class="dr" x="152" y="148" width="54" height="204" rx="6"/><circle class="stkn" cx="197" cy="250.0" r="3"/><g class="stos"><rect x="158" y="160" width="42" height="17" rx="4"/><text class="o1" x="179" y="172">CLOSED</text><text class="o2" x="179" y="172">OPEN</text></g></g><g class="shop" style="--tint:#e9f1ff;--corn:#d3e3ff;--ac:#3a7bf0" transform="translate(956 86)"><ellipse class="spill" cx="110" cy="328" rx="132" ry="20"/><rect class="bd" x="0" y="12" width="220" height="302" rx="10"/><rect class="cn" x="-6" y="0" width="232" height="22" rx="9"/><rect class="sg" x="34" y="34" width="152" height="40" rx="11"/><text class="sgt" x="110" y="60">Tuition</text><g class="aw"><rect class="awa" x="0.0" y="86" width="27.5" height="26"/><circle class="awa" cx="13.75" cy="112" r="13.75"/><rect class="awb" x="27.5" y="86" width="27.5" height="26"/><circle class="awb" cx="41.25" cy="112" r="13.75"/><rect class="awa" x="55.0" y="86" width="27.5" height="26"/><circle class="awa" cx="68.75" cy="112" r="13.75"/><rect class="awb" x="82.5" y="86" width="27.5" height="26"/><circle class="awb" cx="96.25" cy="112" r="13.75"/><rect class="awa" x="110.0" y="86" width="27.5" height="26"/><circle class="awa" cx="123.75" cy="112" r="13.75"/><rect class="awb" x="137.5" y="86" width="27.5" height="26"/><circle class="awb" cx="151.25" cy="112" r="13.75"/><rect class="awa" x="165.0" y="86" width="27.5" height="26"/><circle class="awa" cx="178.75" cy="112" r="13.75"/><rect class="awb" x="192.5" y="86" width="27.5" height="26"/><circle class="awb" cx="206.25" cy="112" r="13.75"/></g><rect class="wn" x="16" y="136" width="124" height="154" rx="8"/><rect class="it" x="30" y="264" width="58" height="12" rx="2"/><rect class="it" x="34" y="252" width="52" height="12" rx="2" style="opacity:.6"/><rect class="it" x="28" y="240" width="60" height="12" rx="2"/><circle class="it" cx="112" cy="264" r="12"/><rect class="it" x="110" y="246" width="4" height="8" rx="2"/><rect class="it" x="26" y="276" width="104" height="3" rx="1.5"/><rect class="dr" x="152" y="148" width="54" height="166" rx="6"/><circle class="stkn" cx="197" cy="231.0" r="3"/><g class="stos"><rect x="158" y="160" width="42" height="17" rx="4"/><text class="o1" x="179" y="172">CLOSED</text><text class="o2" x="179" y="172">OPEN</text></g></g><g class="spark" id="spark" style="transform:translate(-60px,330px)"><g class="spk"><circle r="34" fill="url(#stspkg)"/><path d="M0 -17C1.6 -5.5 5.5 -1.6 17 0C5.5 1.6 1.6 5.5 0 17C-1.6 5.5 -5.5 1.6 -17 0C-5.5 -1.6 -1.6 -5.5 0 -17Z" fill="url(#stspk)"/><path d="M20 -20C20.6 -16.2 21.8 -15 25.5 -14.5C21.8 -14 20.6 -12.8 20 -9C19.4 -12.8 18.2 -14 14.5 -14.5C18.2 -15 19.4 -16.2 20 -20Z" fill="url(#stspk)" opacity=".8"/></g></g></svg></div></div><div class="stcards" id="stcards"><div class="stc" style="--ac:#e7773a"><small>For bakeries</small><b>Orders by chat</b><span>An AI assistant answers questions and takes orders, even after closing time.</span></div><div class="stc" style="--ac:#19a68f"><small>For clinics</small><b>Appointments, any time</b><span>Patients book online and get a reminder before they come in.</span></div><div class="stc" style="--ac:#e0457f"><small>For salons</small><b>Bookings that fill themselves</b><span>Customers pick a slot, pay a deposit and get reminders.</span></div><div class="stc" style="--ac:#6a4cff"><small>For jewellers</small><b>Today&rsquo;s gold rate, live</b><span>Our client EN Mathura&rsquo;s website prices every piece at today&rsquo;s gold rate.</span></div><div class="stc" style="--ac:#3a7bf0"><small>For tuition centres</small><b>Fees and progress in one app</b><span>Parents pay fees and follow their child&rsquo;s progress on their phone.</span></div></div></div>
+    <div class="nx-copy" id="htxt">
+      <a class="nx-kick" href="#services">Founded 2026 &middot; Built for small businesses <span aria-hidden="true">&rarr;</span></a>
+      <h1><span class="ws"><span style="--i:0">We</span></span> <span class="ws"><span style="--i:1">design,</span></span> <span class="ws"><span style="--i:2">build</span></span> <span class="ws"><span style="--i:3">and</span></span> <span class="ws"><span style="--i:4">test</span></span> <span class="ws"><span style="--i:5">software</span></span> <span class="ws"><span style="--i:6">you</span></span> <span class="ws"><span style="--i:7">can</span></span> <b><span class="ws"><span style="--i:8">ship</span></span> <span class="ws"><span style="--i:9">with</span></span> <span class="ws"><span style="--i:10">confidence.</span></span></b></h1>
+      <p class="nx-sub">Websites, apps and AI tools for small businesses, tested before every launch.</p>
+      <a class="nx-cta mag" href="#contact">Start a project <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <p class="nx-hint" id="nxHint" aria-hidden="true">Scroll to take it apart</p>
+    <div class="nx-tags" role="list" aria-label="What we do">
+      <a class="nx-tag" role="listitem" data-k="design" href="#services" data-tab="0" style="--c:#FF9F1C"><span class="nx-th"><i></i>Design<small>02</small></span><span class="nx-tp">Research, UX and interfaces people enjoy using.</span></a>
+      <a class="nx-tag" role="listitem" data-k="build" href="#services" data-tab="1" style="--c:#FF2E7A"><span class="nx-th"><i></i>Build<small>05</small></span><span class="nx-tp">Websites, web apps and mobile apps, engineered to last.</span></a>
+      <a class="nx-tag" role="listitem" data-k="test" href="#services" data-tab="2" style="--c:#2EE6C5"><span class="nx-th"><i></i>Test<small>06</small></span><span class="nx-tp">Where we started: automation that verifies every release.</span></a>
+      <a class="nx-tag" role="listitem" data-k="grow" href="#services" data-tab="3" style="--c:#7B4DFF"><span class="nx-th"><i></i>Grow<small>03</small></span><span class="nx-tp">AI features, cloud and performance after launch.</span></a>
+    </div>
   </div>
 </section>
 
@@ -981,28 +1069,11 @@ $('totop').addEventListener('click',()=>goTo('top'));
 const tools=['Figma','React','Next.js','Astro','React Native','Flutter','Node.js','TypeScript','PostgreSQL','Playwright','Appium','GitHub Actions','Docker','Cloudflare'];
 $('mqt').innerHTML=tools.map(t=>`<span>${t}</span>`).join('')+`<span aria-hidden="true" style="display:contents">${tools.map(t=>`<span>${t}</span>`).join('')}</span>`;
 
-/* ---------- hero: a street of small businesses, lit up by AI ---------- */
-const scene=$('top'),pin=$('pin'),htxt=$('htxt'),dev=$('dev');
-let run=0,lastP=-1,lastRun=-1;
-const hdH=()=>hd.querySelector('.hdi').offsetHeight;
-const sceneP=()=>{if(calm)return 1;const r=scene.getBoundingClientRect(),tot=scene.offsetHeight-pin.offsetHeight;return tot>0?clamp((hdH()-r.top)/tot,0,1):1};
-const moveScene=p=>{const a=clamp(p/.3,0,1),e=a*a*(3-2*a);
-  htxt.style.opacity=String(clamp(1-e*1.25,0,1));htxt.style.transform=`translateY(${-e*46}px)`;htxt.style.pointerEvents=e>.5?'none':'';htxt.style.visibility=e>=.99?'hidden':'';dev.style.setProperty('--e',e.toFixed(3));
-  const shift=(htxt.offsetHeight+parseFloat(getComputedStyle(dev).marginTop))*e,s0=innerWidth<600?.94:.9;
-  dev.style.transform=`translateY(${-shift}px) scale(${s0+(1-s0)*e})`;
-  run=clamp((p-.3)/.62,0,1)};
-
-const stv=$('stv'),trk=$('sttrk'),shops=$$('#sttrk .shop'),cards=$$('#stcards .stc'),stcap=$('stcap'),spark=$('spark');
-const TS=[.04,.22,.4,.58,.76],SH=[292,330,302,352,314];
-const drawStreet=()=>{let cur=-1;shops.forEach((s,i)=>{const on=run>=TS[i];s.classList.toggle('on',on);cards[i].classList.toggle('on',on);if(on)cur=i});
-  cards.forEach((c,i)=>c.classList.toggle('xcur',i===Math.max(cur,0)));
-  spark.classList.toggle('on',cur>=0);if(cur>=0)spark.style.transform=`translate(${12+cur*236+110}px,${400-SH[cur]-30}px)`;
-  dev.style.setProperty('--sun',clamp(run/.85,0,1).toFixed(3));stcap.classList.toggle('on',run>=.9);
-  const vw=stv.clientWidth,tw=trk.offsetWidth;
-  if(tw>vw+4){const k=Math.max(cur,0),cx=(12+k*236+110)/1200*tw;trk.style.transform=`translateX(${clamp(vw/2-cx,vw-tw,0).toFixed(1)}px)`}else trk.style.transform=''};
-new ResizeObserver(drawStreet).observe(stv);
-if(calm)run=1;
-const applyScene=p=>{if(!calm)moveScene(p);if(run!==lastRun){lastRun=run;drawStreet()}};
+/* ---------- hero: the Nivrelo symbol in 3D, made of what we do (drawn by js/nx-hero.js) ---------- */
+const scene=$('top'),pin=$('pin');
+let lastP=-1;
+const sceneP=()=>{if(calm)return 0;const r=scene.getBoundingClientRect(),tot=scene.offsetHeight-pin.offsetHeight;return tot>0?clamp((hd.offsetHeight-r.top)/tot,0,1):0};
+const applyScene=p=>{window.__nxP=p};
 
 /* ---------- service previews ---------- */
 let cells='';for(let i=0;i<40;i++)cells+=`<i style="--d:${((i%10)*.11+Math.floor(i/10)*.09).toFixed(2)}s"${i===23?' class="fl"':''}></i>`;
@@ -1266,5 +1337,6 @@ applyScene(sceneP());requestAnimationFrame(frame);
 addEventListener('resize',()=>{lastP=-1});
 }
 </script>
+<script type="module" src="js/nx-hero.js"></script>
 </body>
 </html>

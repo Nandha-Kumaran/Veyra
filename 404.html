@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Nivrelo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f6f9">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 404: the Nivrelo symbol came apart. Its four parts drift around a failed test. */
+*{box-sizing:border-box;margin:0}
+:root{--bg:#f6f6f9;--ink:#0e1020;--mute:#565b70;--line:rgba(14,16,32,.08);--go:#5b3ef0;--ok:#0a7a5c;--bad:#d1303a;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{min-height:100%}
+body{min-height:100svh;overflow-x:hidden;font-family:var(--sans);color:var(--ink);background:radial-gradient(52% 58% at 50% 46%,#fff,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 78%),var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hd{position:absolute;z-index:5;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px max(3vw,16px)}
+.logo{justify-self:start;display:flex;line-height:0;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);text-decoration:none}
+.logo .nvl{height:23px;width:auto}
+.nl{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(226,226,236,.6);border:1px solid rgba(14,16,32,.04)}
+.nl a{padding:8px 16px;border-radius:999px;font:500 14px var(--sans);color:#3d4155;text-decoration:none;transition:background .25s,color .25s,box-shadow .25s}
+.nl a:hover{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(14,16,32,.22)}
+.go{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(14,16,32,.14);background:rgba(255,255,255,.72);font:500 14px var(--sans);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.main{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 20px 56px;overflow:hidden}
+.parts{position:absolute;inset:0;pointer-events:none}
+.pt{position:absolute;left:0;top:0;width:var(--w);height:auto;filter:drop-shadow(0 22px 22px rgba(40,30,90,.16));will-change:transform}
+.copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:620px}
+.kick{font:500 13px var(--mono);color:var(--go);letter-spacing:.02em}
+h1{margin-top:14px;font-weight:500;font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h1 b{font-weight:500;background:linear-gradient(100deg,#5b3ef0,#b23fca 50%,#e0457f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{width:min(100%,460px);margin-top:28px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(14,16,32,.07);box-shadow:0 30px 60px -40px rgba(40,30,90,.4);text-align:left}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:#fbfbfd;font:12px var(--mono);color:var(--mute)}
+.tbar i{width:9px;height:9px;border-radius:50%;background:#dfdfe9}
+.tbar span{margin-left:6px}
+.tout{margin:0;padding:14px 18px 16px;font:12.5px/1.8 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .ok{color:var(--ok)}.tout .bad{color:var(--bad)}.tout .dim{color:var(--mute)}
+.anim .tout>span{opacity:0;animation:tIn .5s var(--ease) forwards;animation-delay:calc(.5s + var(--i)*.28s)}
+@keyframes tIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tout>span{display:block}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 12px 26px -12px rgba(14,16,32,.5)}
+.btn.dark:hover{background:#272b42}
+.btn.line{border:1px solid rgba(91,62,240,.32);background:rgba(255,255,255,.6);color:#4a30d8}
+.btn.line:hover{background:var(--go);border-color:var(--go);color:#fff}
+.btn span{display:inline-block;transition:transform .3s var(--ease)}
+.btn.dark:hover span{transform:translateX(-4px)}
+.btn.line:hover span{transform:translateX(4px)}
+a:focus-visible{outline:2px solid var(--go);outline-offset:3px}
+.anim .kick,.anim h1,.anim .term,.anim .acts{opacity:0;animation:cIn .9s var(--ease) forwards}
+.anim h1{animation-delay:.08s}.anim .term{animation-delay:.18s}.anim .acts{animation-delay:.3s}
+@keyframes cIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.nl{display:none}.hd{grid-template-columns:1fr auto}}
+@media(max-width:600px){.main{padding-top:96px}.go{min-height:42px;padding:0 15px}.logo{padding:9px 12px}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="/" aria-label="Nivrelo home"><svg class="nvl" viewBox="10 10 505 104" aria-hidden="true"><g transform="translate(2 2) scale(1.2)"><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(270 50 50)" fill="none" stroke="#FF9F1C" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(0 50 50)" fill="none" stroke="#FF2E7A" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(180 50 50)" fill="none" stroke="#2EE6C5" stroke-width="12"/><path d="M66 53H78L68 89H56Z M78 77H90V89H78Z" fill="#7B4DFF"/></g><path fill="currentColor" d="M164.158203125 68.458984375C164.158203125 58.529296875 169.3046875 54.109375 176.69140625 54.109375C184.138671875 54.109375 188.4375 58.650390625 188.4375 67.248046875V104.0H206.23828125V63.978515625C206.23828125 47.8125 197.458984375 38.73046875 183.8359375 38.73046875C174.6328125 38.73046875 168.154296875 42.84765625 163.85546875 50.11328125V40.0625H146.296875V104.0H164.158203125Z M216.892578125 104.0H234.75390625V40.0625H216.892578125ZM225.79296875 32.009765625C231.666015625 32.009765625 235.96484375 27.953125 235.96484375 22.50390625C235.96484375 17.0546875 231.666015625 12.998046875 225.79296875 12.998046875C219.919921875 12.998046875 215.62109375 17.0546875 215.62109375 22.50390625C215.62109375 27.953125 219.919921875 32.009765625 225.79296875 32.009765625Z M263.451171875 104.0H283.310546875L307.044921875 40.0625H288.517578125L278.103515625 71.66796875C276.58984375 76.693359375 275.076171875 81.779296875 273.623046875 86.8046875C272.169921875 81.779296875 270.65625 76.693359375 269.021484375 71.66796875L258.486328125 40.0625H239.77734375Z M312.0078125 104.0H329.869140625V69.3671875C329.869140625 59.740234375 335.2578125 54.654296875 342.583984375 54.654296875C345.611328125 54.654296875 348.94140625 54.896484375 350.2734375 54.95703125V39.759765625C348.8203125 39.69921875 347.064453125 39.638671875 345.005859375 39.638671875C336.58984375 39.638671875 331.74609375 43.271484375 329.384765625 50.9609375H329.203125V40.0625H312.0078125Z M385.44921875 105.453125C400.94921875 105.453125 413.30078125 96.61328125 415.662109375 83.8984375H399.375C397.740234375 88.86328125 392.95703125 92.072265625 385.994140625 92.072265625C376.609375 92.072265625 371.16015625 85.95703125 370.857421875 76.51171875H416.328125V71.728515625C416.328125 52.232421875 403.673828125 38.609375 384.84375 38.609375C366.498046875 38.609375 353.48046875 52.595703125 353.48046875 72.091796875C353.48046875 91.52734375 366.07421875 105.453125 385.44921875 105.453125ZM370.978515625 65.12890625C371.947265625 57.13671875 377.21484375 52.171875 385.20703125 52.171875C393.259765625 52.171875 398.587890625 57.13671875 399.49609375 65.12890625Z M441.755859375 13.78515625H423.89453125V104.0H441.755859375Z M482.017578125 105.453125C501.453125 105.453125 514.53125 92.1328125 514.53125 72.091796875C514.53125 52.05078125 501.453125 38.609375 482.017578125 38.609375C462.642578125 38.609375 449.564453125 52.05078125 449.564453125 72.091796875C449.564453125 92.1328125 462.642578125 105.453125 482.017578125 105.453125ZM482.017578125 90.982421875C473.359375 90.982421875 467.546875 83.958984375 467.546875 72.091796875C467.546875 60.1640625 473.419921875 53.080078125 482.017578125 53.080078125C490.67578125 53.080078125 496.548828125 60.1640625 496.548828125 72.091796875C496.548828125 83.958984375 490.736328125 90.982421875 482.017578125 90.982421875Z"/></svg></a>
+  <nav class="nl" aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#run">Quality</a><a href="/#process">Process</a><a href="/#faq">FAQ</a></nav>
+  <a class="go" href="/#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+</header>
+<main class="main">
+  <div class="parts" aria-hidden="true">
+    <img class="pt" data-k="design" src="/img/nx/part-design.webp" alt="" width="512" height="529">
+    <img class="pt" data-k="build" src="/img/nx/part-build.webp" alt="" width="533" height="520">
+    <img class="pt" data-k="test" src="/img/nx/part-test.webp" alt="" width="555" height="517">
+    <img class="pt" data-k="grow" src="/img/nx/part-grow.webp" alt="" width="512" height="593">
+  </div>
+  <div class="copy">
+    <p class="kick">404 &middot; page not found</p>
+    <h1>This page didn&rsquo;t <b>pass the test.</b></h1>
+    <div class="term" role="img" aria-label="A test run: two checks passed, the page check failed with 404">
+      <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>nivrelo test &middot; this link</span></div>
+      <pre class="tout" aria-hidden="true"><span style="--i:0"><b class="ok">&#10003;</b> site is up</span><span style="--i:1"><b class="ok">&#10003;</b> link was followed</span><span style="--i:2"><b class="bad">&#10005;</b> page exists  <span class="dim" id="tPath">GET this page &rarr; 404</span></span><span style="--i:3" class="dim">2 passed, 1 failed</span></pre>
+    </div>
+    <div class="acts">
+      <a class="btn dark" href="/"><span aria-hidden="true">&larr;</span> Back to home</a>
+      <a class="btn line" href="/#services">See what we do <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add(calm?'calm':'anim');
+  var p=location.pathname,d=p;try{d=decodeURIComponent(p)}catch(e){}
+  if(p&&p!=='/'&&!/\/404(\.html)?$/.test(p))document.getElementById('tPath').textContent='GET '+d.slice(0,60)+' → 404';
+  // The parts drift out from the middle, then float. They lean towards the pointer a little.
+  var box=document.querySelector('.main'),els=[].slice.call(document.querySelectorAll('.pt'));
+  var L={design:{x:.17,y:.27,w:.15,r:-14,z:1.1,s:.9},build:{x:.83,y:.22,w:.14,r:12,z:.8,s:1.1},test:{x:.2,y:.76,w:.15,r:10,z:.9,s:1},grow:{x:.81,y:.74,w:.11,r:-10,z:1.2,s:.8}};
+  var LM={design:{x:.12,y:.2,w:.3},build:{x:.88,y:.17,w:.28},test:{x:.12,y:.88,w:.3},grow:{x:.9,y:.86,w:.22}};
+  var W=1,H=1,mob=false,px=0,py=0,tx=0,ty=0,t0=performance.now();
+  function size(){var r=box.getBoundingClientRect();W=r.width;H=r.height;mob=W<700;els.forEach(function(el){var k=el.dataset.k,w=(mob?LM[k].w:L[k].w)*W;w=Math.min(w,mob?150:240);el.style.setProperty('--w',w+'px');el._w=w;el._h=w*el.height/el.width})}
+  function ease(t){return 1-Math.pow(1-t,3)}
+  function frame(now){
+    var t=(now-t0)/1000,k=calm?1:ease(Math.min(1,Math.max(0,(now-t0-150)/1700)));
+    tx+=(px-tx)*.06;ty+=(py-ty)*.06;
+    els.forEach(function(el,i){var c=L[el.dataset.k],m=mob?LM[el.dataset.k]:c;
+      var fx=calm?0:Math.sin(t*c.s+i*1.7)*6,fy=calm?0:Math.cos(t*c.s*.9+i)*9;
+      var x=W*(.5+(m.x-.5)*k)-el._w/2+fx+tx*14*c.z,y=H*(.48+(m.y-.48)*k)-el._h/2+fy+ty*10*c.z;
+      var r=c.r*k+(calm?0:Math.sin(t*c.s*.7+i)*3);
+      el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r.toFixed(2)+'deg) scale('+(.7+.3*k).toFixed(3)+')';
+      el.style.opacity=k.toFixed(3)});
+    if(!calm)requestAnimationFrame(frame)}
+  size();addEventListener('resize',size);
+  if(!calm)addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1},{passive:true});
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

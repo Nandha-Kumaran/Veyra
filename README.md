@@ -8,16 +8,19 @@ The website for Nivrelo, an AI-powered technology studio. We design and build we
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The website. It's one long page that opens on a street of small businesses lighting up with AI as you scroll, then services in four groups (Design, Build, Test, Grow), client and showcase projects, how we work, FAQ, a project planner, the brief form and call booking. |
+| `index.html` | The website. It's one long page that opens on the Nivrelo symbol in 3D, which comes apart into our four service groups as you scroll and snaps back together, then services in four groups (Design, Build, Test, Grow), client and showcase projects, how we work, FAQ, a project planner, the brief form and call booking. |
 | `favicon.ico`, `favicon.svg` | The browser tab icon. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
-| `img/` | The EN Mathura logo, shown on its Work card. |
+| `404.html` | The page for a broken link: the symbol's parts drift apart around a failed test. Cloudflare Pages serves it, with a 404 status, for any address that doesn't exist. |
+| `js/nx-hero.js` | The 3D symbol at the top of the page (three.js, built from `scripts/hero3d/`). Without WebGL, with reduced motion or without JavaScript, the page shows a still image and a plain list of the four groups instead. |
+| `img/` | The EN Mathura logo, shown on its Work card, and in `img/nx/` still images of the 3D symbol for the top of the page and the 404 page. |
 | `llms.txt` | A plain summary of the studio for AI assistants: services, work, process, FAQ and contact. Linked from the footer. |
 | `robots.txt`, `sitemap.xml` | Let search engines and AI crawlers read the site and find the page. |
 | `scripts/prerender.js` | Writes the static copy of the page sections, the head tags and the three files above. |
+| `scripts/hero3d/` | Source of `js/nx-hero.js`. To rebuild it: `npm i three esbuild`, then `npx esbuild scripts/hero3d/nx-hero.js --bundle --format=esm --minify --outfile=js/nx-hero.js`. |
 
-The page is a single HTML file with its CSS and JavaScript inside, so there is no build step on Cloudflare. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
+The page is a single HTML file with its CSS and JavaScript inside, so there is no build step on Cloudflare. The 3D symbol is the one exception: its script is built once and committed as `js/nx-hero.js`, so Cloudflare still has nothing to build. Fonts load from Google Fonts and smooth scrolling from the Lenis library.
 
 ## Run it locally
 
