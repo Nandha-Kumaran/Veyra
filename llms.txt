@@ -62,7 +62,7 @@ A website for a gold jewellery shop, with Playwright tests for its price maths, 
 
 ### Web test automation with Playwright + TypeScript
 
-Our own showcase project. Status: Repository goes public at launch.
+Our own showcase project. Status: Public on GitHub. Code: https://github.com/Nandha-Kumaran/Veyra-Playwright-WebProject
 
 End-to-end tests for a public sample store, running across Chromium, Firefox and WebKit in parallel on GitHub Actions.
 
@@ -76,7 +76,7 @@ End-to-end tests for a public sample store, running across Chromium, Firefox and
 
 ### Mobile test automation with Java + Appium
 
-Our own showcase project. Status: Repository goes public at launch.
+Our own showcase project. Status: Public on GitHub. Code: https://github.com/Nandha-Kumaran/Veyra-Mobile-Appium · Live report: https://nandha-kumaran.github.io/Veyra-Mobile-Appium/
 
 A screen-object Appium framework for a public sample Android app, running on an emulator inside CI.
 
