@@ -123,3 +123,11 @@ test('the free website check keeps what the visitor already typed', async ({ pag
   await page.locator('#freeCheck').click();
   await expect(page.locator('#f-msg')).toHaveValue('We need Appium tests.');
 });
+
+test('the FAQ says who does the work', async ({ page }) => {
+  await page.goto('/');
+  const item = page.locator('#faql .qa').filter({ hasText: 'Who will do the work?' });
+  await item.getByRole('button').click();
+  await expect(item.locator('.ans')).toContainText('Nandha');
+  await expect(item.locator('.ans')).toBeVisible();
+});
