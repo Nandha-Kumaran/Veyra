@@ -167,6 +167,54 @@ await expect(page).toHaveURL(/dashboard/);`],
   },
 ];
 
+// Small drawings beside each headline, in the four logo colours.
+const ART = {
+  tick: (x, y, c) => `<circle cx="${x}" cy="${y}" r="10" fill="${c}"/><path d="M${x - 4.5} ${y + 0.5}l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  colours: ['#ff9f1c', '#ff6fa3', '#2ee6c5', '#a78bff'],
+};
+const drawings = {
+  // Old tests on the left cross over one by one; the last one still runs in both suites.
+  'selenium-to-playwright': () => {
+    const rows = ['Log in', 'Search', 'Pay', 'Refund'];
+    const y = i => 74 + i * 62;
+    return ['Selenium tests on the left move across to Playwright one by one', `
+      <text x="60" y="30" class="h">Selenium</text><text x="246" y="30" class="h">Playwright</text>
+      ${rows.map((r, i) => {
+        const last = i === rows.length - 1, c = ART.colours[i];
+        return `<rect x="2" y="${y(i) - 22}" width="116" height="44" rx="12" fill="${last ? '#fff' : 'none'}" stroke="${last ? '#c9cbd8' : '#d5d6e0'}" stroke-width="1.5"${last ? '' : ' stroke-dasharray="4 5"'}/>
+        <text x="60" y="${y(i) + 5}" class="${last ? 't' : 't old'}">${r}</text>
+        <path d="M126 ${y(i)}H172m-7 -6l7 6-7 6" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="182" y="${y(i) - 22}" width="128" height="44" rx="12" fill="#fff" stroke="${c}" stroke-width="1.5"/>
+        <text x="196" y="${y(i) + 5}" class="t s">${r}</text>${ART.tick(290, y(i), c)}`;
+      }).join('')}
+      <text x="156" y="312" class="n">Refund runs in both until it is stable</text>`];
+  },
+  'playwright-testing': () => {
+    const rows = ['Sign up', 'Log in', 'Search', 'Check out'];
+    return ['A browser window with four user flows, each one passed', `
+      <rect x="2" y="12" width="308" height="296" rx="20" fill="#fff" stroke="#d5d6e0" stroke-width="1.5"/>
+      <path d="M2 54H310" stroke="#e4e5ec" stroke-width="1.5"/>
+      <circle cx="24" cy="33" r="5" fill="#dfdfe9"/><circle cx="40" cy="33" r="5" fill="#dfdfe9"/><circle cx="56" cy="33" r="5" fill="#dfdfe9"/>
+      <rect x="78" y="22" width="212" height="22" rx="11" fill="#f1f1f6"/>
+      ${rows.map((r, i) => `<rect x="22" y="${72 + i * 46}" width="268" height="36" rx="11" fill="#f6f6f9"/><text x="38" y="${95 + i * 46}" class="t s">${r}</text>${ART.tick(268, 90 + i * 46, ART.colours[i])}`).join('')}
+      <text x="156" y="284" class="n">4 of 4 flows passed</text>`];
+  },
+  'appium-mobile-testing': () => {
+    const phone = (x, name, cs) => `<rect x="${x}" y="8" width="138" height="270" rx="26" fill="#fff" stroke="#0e1020" stroke-width="2"/>
+      <rect x="${x + 51}" y="19" width="36" height="7" rx="3.5" fill="#0e1020"/>
+      ${['Log in', 'Cart', 'Pay'].map((r, i) => `<rect x="${x + 12}" y="${46 + i * 54}" width="114" height="44" rx="11" fill="#f6f6f9"/><text x="${x + 24}" y="${73 + i * 54}" class="t s">${r}</text>${ART.tick(x + 108, 68 + i * 54, cs[i])}`).join('')}
+      <rect x="${x + 12}" y="216" width="114" height="38" rx="19" fill="#0e1020"/><path d="M${x + 46} 235H${x + 92}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <text x="${x + 69}" y="306" class="h">${name}</text>`;
+    const c = ART.colours;
+    return ['The same three app screens passing on an Android phone and an iPhone', phone(4, 'Android', [c[0], c[1], c[2]]) + phone(170, 'iOS', [c[3], c[2], c[0]])];
+  },
+};
+
+function drawing(slug) {
+  const [label, body] = drawings[slug]();
+  return `<svg class="art" viewBox="0 0 312 320" role="img" aria-label="${label}">${body.replace(/\n\s+/g, '')}</svg>`;
+}
+
 function pageHtml(p, d, site, logo) {
   const url = `${site}${p.slug}/`;
   const svc = d.practices.flatMap(x => x.items).find(s => s.t === p.service);
@@ -219,9 +267,11 @@ function pageHtml(p, d, site, logo) {
 <main id="main">
 <div class="w hero">
   <p class="crumb"><a href="/">Nivrelo</a> / ${esc(p.service)}</p>
-  <h1>${esc(p.h1)}</h1>
-  <p class="lead">${esc(p.lead)}</p>
-  <div class="acts"><a class="b" href="https://cal.com/${esc(d.CAL_LINK)}">Book a free 30-minute call</a><a class="b l" href="/#contact">Send a short brief</a></div>
+  <div class="top"><div>
+    <h1>${esc(p.h1)}</h1>
+    <p class="lead">${esc(p.lead)}</p>
+    <div class="acts"><a class="b" href="https://cal.com/${esc(d.CAL_LINK)}">Book a free 30-minute call</a><a class="b l" href="/#contact">Send a short brief</a></div>
+  </div>${drawing(p.slug)}</div>
   <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </div>
 <section><div class="w">

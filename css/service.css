@@ -18,7 +18,15 @@ header nav a.b{color:#fff}
 .hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px)}
 .crumb{font:500 13px var(--mono);color:var(--mute)}
 .crumb a{color:var(--mute)}
-h1{margin-top:16px;max-width:17ch;font-weight:500;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h1{margin-top:16px;max-width:17ch;font-weight:500;font-size:clamp(38px,5.6vw,60px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:48px;align-items:center}
+.art{width:100%;height:auto}
+.art text{font-family:var(--sans);text-anchor:middle;fill:var(--ink)}
+.art .h{font-size:15px;font-weight:600}
+.art .t{font-size:15px;font-weight:500}
+.art .s{text-anchor:start}
+.art .old{fill:#6b7086;text-decoration:line-through}
+.art .n{font-size:14px;fill:var(--mute)}
 .lead{margin-top:22px;max-width:60ch;font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
@@ -62,6 +70,10 @@ details p{max-width:66ch;padding:0 0 20px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:15px;color:var(--mute)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:var(--mute);padding-block:6px}
+@media (max-width:980px){
+  .top{grid-template-columns:1fr;gap:36px}
+  .art{max-width:312px}
+}
 @media (max-width:760px){
   .facts,.codes,.two{grid-template-columns:1fr}
   .facts div,.facts div+div{padding:14px 0;border-left:0}
