@@ -179,3 +179,9 @@ test('a service on the main page leads to its own page', async ({ page }) => {
   await expect(page).toHaveURL(/\/selenium-to-playwright\/$/);
   await expect(page.locator('h1')).toContainText('Selenium to Playwright');
 });
+
+test('The privacy page says how to have details deleted', async ({ page }) => {
+  await page.goto('/privacy/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy');
+  await expect(page.locator('#delete').getByRole('link', { name: 'nivrelostudio@gmail.com' })).toHaveAttribute('href', 'mailto:nivrelostudio@gmail.com');
+});
