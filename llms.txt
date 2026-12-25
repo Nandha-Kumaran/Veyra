@@ -189,6 +189,10 @@ Test automation, and only that. We build Playwright and Appium test suites, move
 
 A proof of concept starts at ₹25,000, a framework at ₹40,000, a Selenium migration at ₹40,000 and maintenance at ₹15,000 a month. We estimate the hours your scope needs, apply our rate and add a small contingency, and after a free 30-minute scoping call you get it as a fixed quote for the agreed scope. Prices are before GST.
 
+### Who will do the work?
+
+Nandha, who founded Nivrelo and runs it from Chennai. The person you speak to on the scoping call is the one who builds your tests, so nothing is lost in a handover. We bring in someone else only with your written consent.
+
 ### What will we sign?
 
 A client agreement that covers payment, confidentiality, code ownership and fixes, plus a Statement of Work for each project with its fixed price, scope, deliverables, timeline and acceptance criteria. The main terms are listed under Pricing on this page.
