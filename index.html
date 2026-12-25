@@ -670,6 +670,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 .cban .btn{background:#fff;color:#0e1020;border-color:#fff}
 .cban .btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);box-shadow:none}
 .cban .btn.gh:hover{border-color:#fff}
+.cfree{color:rgba(255,255,255,.84);font-size:15px;line-height:1.5;max-width:52ch;margin:22px auto 0}
 @media(max-width:900px){.hdi{padding:6px 6px 6px 16px;gap:10px}}
 @media(max-width:600px){.hd{padding-top:10px}.hchip{font-size:12.5px}.hph .c:nth-child(n+5){display:none}.cban{border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.hph{display:none}}
@@ -936,7 +937,7 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 
 <section class="band" id="contact">
   <div class="wrap">
-    <div class="rv cban"><span class="kick">Start a project</span><h2>Tell us what you want to automate.</h2><p class="lead">Shape a quick brief, then send it or book a free 30-minute scoping call. We reply within one working day.</p><div class="cacts"><a class="btn" href="#cpanel" data-go-tab="msg">Send a brief <span class="ar">&rarr;</span></a><a class="btn gh" href="#cpanel" data-go-tab="call">Book a call</a></div></div>
+    <div class="rv cban"><span class="kick">Start a project</span><h2>Tell us what you want to automate.</h2><p class="lead">Shape a quick brief, then send it or book a free 30-minute scoping call. We reply within one working day.</p><div class="cacts"><a class="btn" href="#cpanel" data-go-tab="msg">Send a brief <span class="ar">&rarr;</span></a><a class="btn gh" href="#cpanel" data-go-tab="call">Book a call</a><a class="btn gh" href="#cpanel" data-go-tab="msg" id="freeCheck">Get a free website check</a></div><p class="cfree">Free check: send us one public page. Within three working days you get a one-page report on what works and what doesn’t. It costs nothing.</p></div>
     <div class="cg">
       <div class="panel rv" id="planner">
         <h3>Plan your project</h3>
@@ -1354,6 +1355,9 @@ renderPlanner();
 const setCTab=k=>{$$('#ctab button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.c===k)));$('cf').hidden=k!=='msg';$('callp').hidden=k!=='call';if(k==='call')loadCal()};
 $('ctab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCTab(b.dataset.c)});
 $$('[data-go-tab]').forEach(a=>a.addEventListener('click',()=>setCTab(a.dataset.goTab)));
+/* free website check: starts the brief for the visitor, without replacing anything already typed */
+const FREE_CHECK='Free website check';
+$('freeCheck').addEventListener('click',()=>{const t=$('f-msg');if(!t.value.trim())t.value=`${FREE_CHECK}\nPage to check: https://`});
 /* the pricing buttons open the brief form with the package already named */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-brief]');if(!a)return;setCTab('msg');
   $('f-msg').value=`Hi Nivrelo,\n\nWe’re interested in ${a.dataset.brief}.\n\nOur product: \nWhat we’d like to automate first: `;
@@ -1373,7 +1377,7 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,
   if(!n||!okm)return say(!n?'Please add your name.':'Please add a valid work email.','var(--bad)');
   if(!FORMSPREE_ID)return say('Preview only: on the live site this goes to Formspree. Nothing was sent.','var(--go)');
   const btn=f.querySelector('[type=submit]'),alt=EMAIL?` You can also email ${EMAIL}.`:' Please try again.';btn.disabled=true;say('Sending your brief…','var(--mute)');
-  try{const fd=new FormData(f);fd.append('_subject','New brief from the Nivrelo website');
+  try{const fd=new FormData(f);fd.append('_subject',$('f-msg').value.startsWith(FREE_CHECK)?'Free website check request':'New brief from the Nivrelo website');
     const r=await fetch('https://formspree.io/f/'+encodeURIComponent(FORMSPREE_ID),{method:'POST',body:fd,headers:{Accept:'application/json'}});
     if(r.ok){f.reset();say('Thanks, your brief is with us. We reply within one working day.','var(--go)')}
     else{const d=await r.json().catch(()=>({}));say((d.errors&&d.errors.length?d.errors.map(x=>x.message).join('. ').replace(/^./,c=>c.toUpperCase()).replace(/([^.!?])$/,'$1.'):'Something went wrong on our side.')+alt,'var(--bad)')}}
