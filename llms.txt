@@ -6,7 +6,7 @@ We automate your testing so you can ship with confidence.
 
 - Website: https://nivrelo.pages.dev/
 - Email: nivrelostudio@gmail.com
-- Book a free 30-minute call: https://cal.com/veyra-automation/30min
+- Book a free 30-minute call: https://cal.com/nivrelostudio/30min
 - Founded in 2026. We do test automation and only that.
 - Based in Chennai, India (IST). We work remotely and keep overlapping hours with teams in the UK and on US Eastern time.
 
