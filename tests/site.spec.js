@@ -1,0 +1,91 @@
+const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
+
+// No test may send a real enquiry: requests to the form service are stopped and counted.
+let sent;
+test.beforeEach(async ({ page }) => {
+  sent = 0;
+  await page.route(/formspree\.io/, route => { sent += 1; return route.abort(); });
+});
+
+test('the page loads with one main heading and no script errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const res = await page.goto('/');
+  expect(res.status()).toBe(200);
+  await expect(page).toHaveTitle(/Nivrelo/);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('the page does not scroll sideways', async ({ page }) => {
+  await page.goto('/');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('every menu and button link lands on a real section', async ({ page }) => {
+  await page.goto('/');
+  const broken = await page.locator('a[href^="#"]').evaluateAll(links =>
+    [...new Set(links.map(a => a.getAttribute('href')))].filter(h => h !== '#' && !document.getElementById(h.slice(1))));
+  expect(broken).toEqual([]);
+});
+
+test('every image has alternative text or is marked as decoration', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('img:not([alt])')).toHaveCount(0);
+});
+
+test('starting prices on the page match llms.txt', async ({ page, request }) => {
+  await page.goto('/');
+  const summary = await (await request.get('/llms.txt')).text();
+  const services = summary.split('\n## Services')[1].split('\n## ')[0];
+  let checked = 0;
+  // The page shows one group of services per tab, in the same groups as llms.txt.
+  for (const group of services.split('\n### ').slice(1)) {
+    await page.locator('#ptabs button').filter({ hasText: group.split('\n')[0] }).click();
+    for (const [, service, price] of group.matchAll(/\*\*([^*]+)\*\*:.*From (₹[\d,]+)/g)) {
+      const card = page.locator('#services');
+      await expect(card).toContainText(service);
+      await expect(card).toContainText(`From ${price}`);
+      checked += 1;
+    }
+  }
+  expect(checked).toBeGreaterThanOrEqual(7);
+});
+
+test('each case study opens and closes with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const buttons = page.locator('[data-case]');
+  const total = await buttons.count();
+  expect(total).toBeGreaterThan(0);
+  for (let i = 0; i < total; i++) {
+    await buttons.nth(i).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mTitle')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal')).toBeHidden();
+  }
+});
+
+test('an empty brief is not sent', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#cf button[type=submit]').click();
+  await expect(page.locator('#cfm')).not.toBeEmpty();
+  expect(sent).toBe(0);
+});
+
+test('no serious accessibility problems', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact));
+  expect(serious.map(v => `${v.id}: ${v.nodes.slice(0, 5).map(n => n.target).join(', ')}`)).toEqual([]);
+});
+
+test('a missing page shows the 404 page', async ({ page }) => {
+  test.skip(!process.env.BASE_URL, 'Cloudflare serves the 404 page, so this runs on the live site only');
+  const res = await page.goto('/no-such-page');
+  expect(res.status()).toBe(404);
+  await expect(page.locator('h1')).toBeVisible();
+});

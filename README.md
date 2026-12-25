@@ -43,6 +43,17 @@ node scripts/prerender.js
 
 It refreshes the static copy, the canonical link, link preview tags and structured data (JSON-LD) in the `<head>`, and `llms.txt`, `robots.txt` and `sitemap.xml`. Running it again with nothing changed leaves the files as they are, apart from the date in the sitemap, so it is safe to run whenever you are unsure.
 
+## Test the site
+
+The Playwright tests in `tests/` check links, prices, case studies, the brief form, phone layout and accessibility. They never send a real enquiry. GitHub Actions runs them on every pull request, and every morning against the live site.
+
+```sh
+cd tests
+npm ci && npx playwright install chromium
+npm test                                       # this folder's files
+BASE_URL=https://nivrelo.pages.dev npm test    # the live site
+```
+
 ## Deploy on Cloudflare Pages
 
 1. In the Cloudflare dashboard, create a Pages project and connect it to this repository.
