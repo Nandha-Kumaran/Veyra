@@ -89,3 +89,28 @@ test('a missing page shows the 404 page', async ({ page }) => {
   expect(res.status()).toBe(404);
   await expect(page.locator('h1')).toBeVisible();
 });
+
+test('the free website check starts a brief with its own subject', async ({ page }) => {
+  let body = '';
+  await page.route(/formspree\.io/, route => {
+    body = route.request().postData() || '';
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/');
+  await page.locator('#freeCheck').click();
+  const message = page.locator('#f-msg');
+  await expect(message).toHaveValue('Free website check\nPage to check: https://');
+  await message.fill('Free website check\nPage to check: https://example.com');
+  await page.locator('#f-name').fill('Test Visitor');
+  await page.locator('#f-mail').fill('visitor@example.com');
+  await page.locator('#cf button[type=submit]').click();
+  await expect(page.locator('#cfm')).toContainText('Thanks');
+  expect(body).toContain('Free website check request');
+});
+
+test('the free website check keeps what the visitor already typed', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#f-msg').fill('We need Appium tests.');
+  await page.locator('#freeCheck').click();
+  await expect(page.locator('#f-msg')).toHaveValue('We need Appium tests.');
+});
