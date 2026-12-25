@@ -39,6 +39,12 @@ Monthly plans that keep your suite green as your product changes.
 
 - **Automation Maintenance**: A monthly plan with a set number of hours for script fixes, new test cases, regression runs, framework improvements and failure investigation, with a report every month. (Monthly plans, Regression runs, Reporting, From ₹15,000 a month)
 
+## Service pages
+
+- [Selenium to Playwright Migration](https://nivrelo.pages.dev/selenium-to-playwright/): We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.
+- [Playwright Web Automation](https://nivrelo.pages.dev/playwright-testing/): We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.
+- [Appium Mobile Automation](https://nivrelo.pages.dev/appium-mobile-testing/): We build Appium test suites in Java for Android and iOS apps, run on emulators, real devices or a device cloud. Published prices, fixed quotes.
+
 ## Work
 
 Each project is labelled as client work or as one of our own showcase projects, which we build in public.
