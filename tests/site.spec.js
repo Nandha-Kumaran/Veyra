@@ -90,6 +90,15 @@ test('a missing page shows the 404 page', async ({ page }) => {
   await expect(page.locator('h1')).toBeVisible();
 });
 
+test('the booking page exists', async ({ page, request }) => {
+  await page.goto('/');
+  const link = page.locator('#callp a[href^="https://cal.com/"]');
+  await expect(link).toHaveCount(1);
+  // Only a 404 counts: a network error on Cal.com's side is not a fault in this site.
+  const res = await request.get(await link.getAttribute('href')).catch(() => null);
+  expect(res && res.status(), 'Cal.com has no page at this link').not.toBe(404);
+});
+
 test('the free website check starts a brief with its own subject', async ({ page }) => {
   let body = '';
   await page.route(/formspree\.io/, route => {
