@@ -21,7 +21,7 @@ test('the page loads with one main heading and no script errors', async ({ page 
 test('Google Search Console can verify the site', async ({ request }) => {
   const html = await (await request.get('/')).text();
   const head = html.slice(0, html.indexOf('</head>'));
-  expect(head).toContain('<meta name="google-site-verification" content="x8r9-O3qNhtjzcSa9Kl-n6mUTLcB2wi9mgGdlyoZxho">');
+  expect(head).toContain('<meta name="google-site-verification" content="7hFfRCOQcY5q72SiZvW4kw2CUFq2gDXP06k23BTEEJA">');
 });
 
 test('the page does not scroll sideways', async ({ page }) => {
