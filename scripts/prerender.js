@@ -195,6 +195,7 @@ function llmsTxt(out, site) {
     L.push(`- Stack: ${c.stack}`);
     if (c.live) L.push(`- Live site: ${c.live}`);
     if (c.repo) L.push(`- Code: ${c.repo}`);
+    if (c.report) L.push(`- Live test report: ${c.report}`);
     L.push(`- ${c.client ? 'The brief' : 'The problem'}: ${c.problem}`);
     L.push('- Our approach:');
     c.approach.forEach(a => L.push(`  - ${a}`));

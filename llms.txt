@@ -62,31 +62,35 @@ A website for a gold jewellery shop, with Playwright tests for its price maths, 
 
 ### Web test automation with Playwright + TypeScript
 
-Our own showcase project. Status: Repository goes public at launch.
+Our own showcase project. Status: Public on GitHub.
 
 End-to-end tests for a public sample store, running across Chromium, Firefox and WebKit in parallel on GitHub Actions.
 
-- Stack: Playwright, TypeScript, GitHub Actions, Allure
+- Stack: Playwright, TypeScript, GitHub Actions, axe-core
+- Code: https://github.com/Nandha-Kumaran/Veyra-Playwright-WebProject
 - The problem: A typical online shop, from search to checkout, with no automated checks. Every release waits on a manual regression pass, and checkout bugs reach customers first.
 - Our approach:
   - Typed page objects and fixtures, so every test reads like a user story
-  - API calls to seed carts and log in, which keeps UI tests short and fast
-  - Role-based locators instead of brittle CSS selectors
-  - Retries only on known async steps, and every retry is reported
+  - One shared login, and carts filled through the app’s own storage, which keeps tests short and fast
+  - Test ids and accessible roles instead of brittle CSS selectors
+  - Accessibility checks on the main pages
+  - A trace, screenshot and video kept for failed tests, and retries only in CI, where the report flags them
 
 ### Mobile test automation with Java + Appium
 
-Our own showcase project. Status: Repository goes public at launch.
+Our own showcase project. Status: Public on GitHub.
 
-A screen-object Appium framework for a public sample Android app, running on an emulator inside CI.
+A page-object Appium framework for a public sample Android app, running on an emulator inside CI.
 
-- Stack: Appium 2, Java 17, JUnit 5, Allure
+- Stack: Appium, Java 17, TestNG, Allure
+- Code: https://github.com/Nandha-Kumaran/Veyra-Mobile-Appium
+- Live test report: https://nandha-kumaran.github.io/Veyra-Mobile-Appium/
 - The problem: A sample Android shopping app with login, catalogue, cart and profile screens, checked by hand on one device before each build.
 - Our approach:
-  - Screen objects that hide locators behind readable methods
+  - Page objects that hide locators behind readable methods
   - Explicit waits on visible elements, never fixed sleeps
-  - Test data reset through the app’s API before each test
-  - A screen recording saved for every failed test
+  - A fresh session with the app’s data cleared before each test
+  - A screenshot and the screen’s element tree saved for every failed test
 
 ## How we work
 
