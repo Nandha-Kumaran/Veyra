@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Written by scripts/service-pages.js. Edit the text there, then run: node scripts/prerender.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selenium to Playwright migration service | Nivrelo</title>
+<meta name="description" content="We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.">
+<link rel="canonical" href="https://nivrelo.pages.dev/selenium-to-playwright/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivrelo">
+<meta property="og:url" content="https://nivrelo.pages.dev/selenium-to-playwright/">
+<meta property="og:title" content="Selenium to Playwright migration service | Nivrelo">
+<meta property="og:description" content="We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.">
+<meta property="og:image" content="https://nivrelo.pages.dev/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f6f9">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/service.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Selenium to Playwright Migration","description":"We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.","url":"https://nivrelo.pages.dev/selenium-to-playwright/","serviceType":"Selenium to Playwright Migration","areaServed":"Worldwide","provider":{"@type":"Organization","@id":"https://nivrelo.pages.dev/#org","name":"Nivrelo","url":"https://nivrelo.pages.dev/"},"offers":{"@type":"Offer","description":"From ₹40,000"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nivrelo","item":"https://nivrelo.pages.dev/"},{"@type":"ListItem","position":2,"name":"Selenium to Playwright Migration","item":"https://nivrelo.pages.dev/selenium-to-playwright/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you convert the tests automatically?","acceptedAnswer":{"@type":"Answer","text":"AI drafts a first version when you agree to that in writing, and we review and harden every test by hand. A line-by-line conversion keeps the old problems, so we rewrite waits and locators."}},{"@type":"Question","name":"Our suite is in Java. Do we have to change language?","acceptedAnswer":{"@type":"Answer","text":"We write Playwright in TypeScript or JavaScript. Playwright itself also has Java, Python and .NET versions, so if your team must stay in one of those, tell us on the first call and we will say honestly if we are the right fit."}},{"@type":"Question","name":"What happens to releases during the migration?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes. Your Selenium suite keeps running until each part has been replaced, so every release is still checked."}},{"@type":"Question","name":"How do we know that nothing was lost?","acceptedAnswer":{"@type":"Answer","text":"You get a list that matches each old test to its new one, with the ones we suggest dropping and the reason for each. Nothing is dropped without your yes."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header><div class="w">
+  <a class="logo" href="/" aria-label="Nivrelo home"><svg class="nvl" viewBox="10 10 505 104" aria-hidden="true"><g transform="translate(2 2) scale(1.2)"><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(270 50 50)" fill="none" stroke="#FF9F1C" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(0 50 50)" fill="none" stroke="#FF2E7A" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(180 50 50)" fill="none" stroke="#2EE6C5" stroke-width="12"/><path d="M66 53H78L68 89H56Z M78 77H90V89H78Z" fill="#7B4DFF"/></g><path fill="currentColor" d="M164.158203125 68.458984375C164.158203125 58.529296875 169.3046875 54.109375 176.69140625 54.109375C184.138671875 54.109375 188.4375 58.650390625 188.4375 67.248046875V104.0H206.23828125V63.978515625C206.23828125 47.8125 197.458984375 38.73046875 183.8359375 38.73046875C174.6328125 38.73046875 168.154296875 42.84765625 163.85546875 50.11328125V40.0625H146.296875V104.0H164.158203125Z M216.892578125 104.0H234.75390625V40.0625H216.892578125ZM225.79296875 32.009765625C231.666015625 32.009765625 235.96484375 27.953125 235.96484375 22.50390625C235.96484375 17.0546875 231.666015625 12.998046875 225.79296875 12.998046875C219.919921875 12.998046875 215.62109375 17.0546875 215.62109375 22.50390625C215.62109375 27.953125 219.919921875 32.009765625 225.79296875 32.009765625Z M263.451171875 104.0H283.310546875L307.044921875 40.0625H288.517578125L278.103515625 71.66796875C276.58984375 76.693359375 275.076171875 81.779296875 273.623046875 86.8046875C272.169921875 81.779296875 270.65625 76.693359375 269.021484375 71.66796875L258.486328125 40.0625H239.77734375Z M312.0078125 104.0H329.869140625V69.3671875C329.869140625 59.740234375 335.2578125 54.654296875 342.583984375 54.654296875C345.611328125 54.654296875 348.94140625 54.896484375 350.2734375 54.95703125V39.759765625C348.8203125 39.69921875 347.064453125 39.638671875 345.005859375 39.638671875C336.58984375 39.638671875 331.74609375 43.271484375 329.384765625 50.9609375H329.203125V40.0625H312.0078125Z M385.44921875 105.453125C400.94921875 105.453125 413.30078125 96.61328125 415.662109375 83.8984375H399.375C397.740234375 88.86328125 392.95703125 92.072265625 385.994140625 92.072265625C376.609375 92.072265625 371.16015625 85.95703125 370.857421875 76.51171875H416.328125V71.728515625C416.328125 52.232421875 403.673828125 38.609375 384.84375 38.609375C366.498046875 38.609375 353.48046875 52.595703125 353.48046875 72.091796875C353.48046875 91.52734375 366.07421875 105.453125 385.44921875 105.453125ZM370.978515625 65.12890625C371.947265625 57.13671875 377.21484375 52.171875 385.20703125 52.171875C393.259765625 52.171875 398.587890625 57.13671875 399.49609375 65.12890625Z M441.755859375 13.78515625H423.89453125V104.0H441.755859375Z M482.017578125 105.453125C501.453125 105.453125 514.53125 92.1328125 514.53125 72.091796875C514.53125 52.05078125 501.453125 38.609375 482.017578125 38.609375C462.642578125 38.609375 449.564453125 52.05078125 449.564453125 72.091796875C449.564453125 92.1328125 462.642578125 105.453125 482.017578125 105.453125ZM482.017578125 90.982421875C473.359375 90.982421875 467.546875 83.958984375 467.546875 72.091796875C467.546875 60.1640625 473.419921875 53.080078125 482.017578125 53.080078125C490.67578125 53.080078125 496.548828125 60.1640625 496.548828125 72.091796875C496.548828125 83.958984375 490.736328125 90.982421875 482.017578125 90.982421875Z"/></svg></a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#pricing">Pricing</a><a class="b" href="/#contact">Start a project</a></nav>
+</div></header>
+<main id="main">
+<div class="w hero">
+  <p class="crumb"><a href="/">Nivrelo</a> / Selenium to Playwright Migration</p>
+  <div class="top"><div>
+    <h1>Selenium to Playwright, without a gap in coverage</h1>
+    <p class="lead">We move your suite one area at a time and run old and new tests side by side. A Selenium test is retired only when its Playwright version has proved stable.</p>
+    <div class="acts"><a class="b" href="https://cal.com/nivrelostudio/30min">Book a free 30-minute call</a><a class="b l" href="/#contact">Send a short brief</a></div>
+  </div><svg class="art" viewBox="0 0 312 320" role="img" aria-label="Selenium tests on the left move across to Playwright one by one"><text x="60" y="30" class="h">Selenium</text><text x="246" y="30" class="h">Playwright</text><rect x="2" y="52" width="116" height="44" rx="12" fill="none" stroke="#d5d6e0" stroke-width="1.5" stroke-dasharray="4 5"/><text x="60" y="79" class="t old">Log in</text><path d="M126 74H172m-7 -6l7 6-7 6" fill="none" stroke="#ff9f1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="52" width="128" height="44" rx="12" fill="#fff" stroke="#ff9f1c" stroke-width="1.5"/><text x="196" y="79" class="t s">Log in</text><circle cx="290" cy="74" r="10" fill="#ff9f1c"/><path d="M285.5 74.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="114" width="116" height="44" rx="12" fill="none" stroke="#d5d6e0" stroke-width="1.5" stroke-dasharray="4 5"/><text x="60" y="141" class="t old">Search</text><path d="M126 136H172m-7 -6l7 6-7 6" fill="none" stroke="#ff6fa3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="114" width="128" height="44" rx="12" fill="#fff" stroke="#ff6fa3" stroke-width="1.5"/><text x="196" y="141" class="t s">Search</text><circle cx="290" cy="136" r="10" fill="#ff6fa3"/><path d="M285.5 136.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="176" width="116" height="44" rx="12" fill="none" stroke="#d5d6e0" stroke-width="1.5" stroke-dasharray="4 5"/><text x="60" y="203" class="t old">Pay</text><path d="M126 198H172m-7 -6l7 6-7 6" fill="none" stroke="#2ee6c5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="176" width="128" height="44" rx="12" fill="#fff" stroke="#2ee6c5" stroke-width="1.5"/><text x="196" y="203" class="t s">Pay</text><circle cx="290" cy="198" r="10" fill="#2ee6c5"/><path d="M285.5 198.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="238" width="116" height="44" rx="12" fill="#fff" stroke="#c9cbd8" stroke-width="1.5"/><text x="60" y="265" class="t">Refund</text><path d="M126 260H172m-7 -6l7 6-7 6" fill="none" stroke="#a78bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="238" width="128" height="44" rx="12" fill="#fff" stroke="#a78bff" stroke-width="1.5"/><text x="196" y="265" class="t s">Refund</text><circle cx="290" cy="260" r="10" fill="#a78bff"/><path d="M285.5 260.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="156" y="312" class="n">Refund runs in both until it is stable</text></svg></div>
+  <dl class="facts"><div><dt>Price</dt><dd>From ₹40,000</dd></div><div><dt>First step</dt><dd>Pilot of one area</dd></div><div><dt>Pilot time</dt><dd>1 to 2 weeks</dd></div></dl>
+</div>
+<section><div class="w">
+  <h2>The same login test, before and after</h2>
+  <p>Most of the waiting code disappears. Playwright waits for a button to be visible, still and enabled before it clicks, and its checks retry until they pass or time out.</p>
+  <div class="codes"><figure><figcaption>Selenium, Java</figcaption><pre tabindex="0" aria-label="Selenium, Java example"><code>WebDriverWait wait =
+  new WebDriverWait(driver, Duration.ofSeconds(10));
+
+driver.get(baseUrl + &quot;/login&quot;);
+wait.until(ExpectedConditions
+  .visibilityOfElementLocated(By.id(&quot;email&quot;)))
+  .sendKeys(&quot;user@example.com&quot;);
+driver.findElement(By.id(&quot;password&quot;))
+  .sendKeys(password);
+wait.until(ExpectedConditions
+  .elementToBeClickable(By.id(&quot;login-button&quot;)))
+  .click();
+assertTrue(wait.until(ExpectedConditions
+  .urlContains(&quot;/dashboard&quot;)));</code></pre></figure><figure><figcaption>Playwright, TypeScript</figcaption><pre tabindex="0" aria-label="Playwright, TypeScript example"><code>await page.goto('/login');
+await page.getByLabel('Email')
+  .fill('user@example.com');
+await page.getByLabel('Password')
+  .fill(password);
+await page.getByRole('button', { name: 'Log in' })
+  .click();
+await expect(page).toHaveURL(/dashboard/);</code></pre></figure></div>
+</div></section>
+<section><div class="w">
+  <h2>What each part of your suite becomes</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What each part of your suite becomes"><table><thead><tr><th scope="col">In Selenium</th><th scope="col">In Playwright</th><th scope="col">What we do</th></tr></thead><tbody><tr><th scope="row">WebDriverWait and sleeps</th><td>Built-in waiting</td><td>Remove them, and look at why each long sleep was there</td></tr><tr><th scope="row">XPath and CSS locators</th><td>Role, label and test id locators</td><td>Rewrite them around what the user sees</td></tr><tr><th scope="row">Page objects</th><td>Page objects and fixtures</td><td>Keep your structure where it works</td></tr><tr><th scope="row">Selenium Grid</th><td>Parallel workers and shards</td><td>Set up in your CI</td></tr><tr><th scope="row">Screenshots on failure</th><td>Traces, screenshots and video</td><td>Keep them for failed tests only</td></tr></tbody></table></div>
+</div></section>
+<section><div class="w">
+  <h2>How a migration runs</h2>
+  <ol class="st"><li><div><b>Scoping call</b><small>30 minutes. Free</small></div><p>We review your Selenium suite, flag flaky and duplicate tests, and send a migration plan with a fixed quote.</p></li><li><div><b>Pilot migration</b><small>1 to 2 weeks. From ₹40,000</small></div><p>We move one area of your suite to Playwright and run both suites side by side, so you can compare speed and stability.</p></li><li><div><b>Full migration</b><small>Based on suite size. Quoted after the pilot</small></div><p>We migrate the rest in stages and retire each Selenium test once its Playwright version proves stable in CI.</p></li><li><div><b>Handover or maintenance</b><small>Ongoing. From ₹15,000 a month</small></div><p>We train your team on the new suite, or keep it healthy for you on a monthly plan.</p></li></ol>
+</div></section>
+<section><div class="w">
+  <h2>When we would tell you to wait</h2>
+  <div class="two"><div><h3>A good time to start</h3><ul><li>Tests fail for reasons nobody can explain</li><li>A full run takes so long that people skip it</li><li>You want tests to run on every pull request</li></ul></div><div><h3>Better to wait, or to choose something else</h3><ul><li>You must test in real Safari or in old browsers. Playwright brings its own WebKit build, which is close to Safari but is not Safari</li><li>The suite is small, stable and trusted. Moving it would cost more than it gives back</li><li>The product will be rebuilt soon. Write the new tests for the new version instead</li></ul></div></div>
+</div></section>
+<section><div class="w">
+  <h2>Questions clients ask</h2>
+  <div class="qs"><details><summary>Do you convert the tests automatically?</summary><p>AI drafts a first version when you agree to that in writing, and we review and harden every test by hand. A line-by-line conversion keeps the old problems, so we rewrite waits and locators.</p></details><details><summary>Our suite is in Java. Do we have to change language?</summary><p>We write Playwright in TypeScript or JavaScript. Playwright itself also has Java, Python and .NET versions, so if your team must stay in one of those, tell us on the first call and we will say honestly if we are the right fit.</p></details><details><summary>What happens to releases during the migration?</summary><p>Nothing changes. Your Selenium suite keeps running until each part has been replaced, so every release is still checked.</p></details><details><summary>How do we know that nothing was lost?</summary><p>You get a list that matches each old test to its new one, with the ones we suggest dropping and the reason for each. Nothing is dropped without your yes.</p></details></div>
+</div></section>
+<div class="w"><div class="end">
+  <h2>Talk to the person who does the work</h2>
+  <p>Nandha founded Nivrelo, takes the call and builds the tests. You get a fixed quote for an agreed scope, and the call is free.</p>
+  <div class="acts"><a class="b" href="https://cal.com/nivrelostudio/30min">Book a free 30-minute call</a><a class="b l" href="mailto:nivrelostudio@gmail.com">nivrelostudio@gmail.com</a></div>
+</div></div>
+</main>
+<footer><div class="w"><span>&copy; 2026 Nivrelo</span><a href="/">Home</a><a href="/playwright-testing/">Playwright Web Automation</a><a href="/appium-mobile-testing/">Appium Mobile Automation</a><a href="/#pricing">All prices</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Written by scripts/service-pages.js. Edit the text there, then run: node scripts/prerender.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright test automation service | Nivrelo</title>
+<meta name="description" content="We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.">
+<link rel="canonical" href="https://nivrelo.pages.dev/playwright-testing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivrelo">
+<meta property="og:url" content="https://nivrelo.pages.dev/playwright-testing/">
+<meta property="og:title" content="Playwright test automation service | Nivrelo">
+<meta property="og:description" content="We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.">
+<meta property="og:image" content="https://nivrelo.pages.dev/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f6f9">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/service.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Playwright Web Automation","description":"We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.","url":"https://nivrelo.pages.dev/playwright-testing/","serviceType":"Playwright Web Automation","areaServed":"Worldwide","provider":{"@type":"Organization","@id":"https://nivrelo.pages.dev/#org","name":"Nivrelo","url":"https://nivrelo.pages.dev/"},"offers":{"@type":"Offer","description":"From ₹25,000"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nivrelo","item":"https://nivrelo.pages.dev/"},{"@type":"ListItem","position":2,"name":"Playwright Web Automation","item":"https://nivrelo.pages.dev/playwright-testing/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who owns the tests?","acceptedAnswer":{"@type":"Answer","text":"You do. Once the project is paid, the test code, reports and documents are yours, in your repository."}},{"@type":"Question","name":"Do you need access to our production system?","acceptedAnswer":{"@type":"Answer","text":"No. We work only in your test environment, with test accounts, and keep passwords out of the code."}},{"@type":"Question","name":"What if tests start to fail after you leave?","acceptedAnswer":{"@type":"Answer","text":"For 30 days after you accept the project, we fix anything that does not meet the agreed criteria at no charge. After that your team can own the suite, or you can take a monthly plan."}},{"@type":"Question","name":"Can you add the tests to our CI?","acceptedAnswer":{"@type":"Answer","text":"Yes. We set up GitHub Actions, Jenkins or GitLab CI, so that the suite runs on every pull request."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header><div class="w">
+  <a class="logo" href="/" aria-label="Nivrelo home"><svg class="nvl" viewBox="10 10 505 104" aria-hidden="true"><g transform="translate(2 2) scale(1.2)"><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(270 50 50)" fill="none" stroke="#FF9F1C" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(0 50 50)" fill="none" stroke="#FF2E7A" stroke-width="12"/><path d="M59 41 V25 A12 12 0 0 1 83 25 V41" transform="rotate(180 50 50)" fill="none" stroke="#2EE6C5" stroke-width="12"/><path d="M66 53H78L68 89H56Z M78 77H90V89H78Z" fill="#7B4DFF"/></g><path fill="currentColor" d="M164.158203125 68.458984375C164.158203125 58.529296875 169.3046875 54.109375 176.69140625 54.109375C184.138671875 54.109375 188.4375 58.650390625 188.4375 67.248046875V104.0H206.23828125V63.978515625C206.23828125 47.8125 197.458984375 38.73046875 183.8359375 38.73046875C174.6328125 38.73046875 168.154296875 42.84765625 163.85546875 50.11328125V40.0625H146.296875V104.0H164.158203125Z M216.892578125 104.0H234.75390625V40.0625H216.892578125ZM225.79296875 32.009765625C231.666015625 32.009765625 235.96484375 27.953125 235.96484375 22.50390625C235.96484375 17.0546875 231.666015625 12.998046875 225.79296875 12.998046875C219.919921875 12.998046875 215.62109375 17.0546875 215.62109375 22.50390625C215.62109375 27.953125 219.919921875 32.009765625 225.79296875 32.009765625Z M263.451171875 104.0H283.310546875L307.044921875 40.0625H288.517578125L278.103515625 71.66796875C276.58984375 76.693359375 275.076171875 81.779296875 273.623046875 86.8046875C272.169921875 81.779296875 270.65625 76.693359375 269.021484375 71.66796875L258.486328125 40.0625H239.77734375Z M312.0078125 104.0H329.869140625V69.3671875C329.869140625 59.740234375 335.2578125 54.654296875 342.583984375 54.654296875C345.611328125 54.654296875 348.94140625 54.896484375 350.2734375 54.95703125V39.759765625C348.8203125 39.69921875 347.064453125 39.638671875 345.005859375 39.638671875C336.58984375 39.638671875 331.74609375 43.271484375 329.384765625 50.9609375H329.203125V40.0625H312.0078125Z M385.44921875 105.453125C400.94921875 105.453125 413.30078125 96.61328125 415.662109375 83.8984375H399.375C397.740234375 88.86328125 392.95703125 92.072265625 385.994140625 92.072265625C376.609375 92.072265625 371.16015625 85.95703125 370.857421875 76.51171875H416.328125V71.728515625C416.328125 52.232421875 403.673828125 38.609375 384.84375 38.609375C366.498046875 38.609375 353.48046875 52.595703125 353.48046875 72.091796875C353.48046875 91.52734375 366.07421875 105.453125 385.44921875 105.453125ZM370.978515625 65.12890625C371.947265625 57.13671875 377.21484375 52.171875 385.20703125 52.171875C393.259765625 52.171875 398.587890625 57.13671875 399.49609375 65.12890625Z M441.755859375 13.78515625H423.89453125V104.0H441.755859375Z M482.017578125 105.453125C501.453125 105.453125 514.53125 92.1328125 514.53125 72.091796875C514.53125 52.05078125 501.453125 38.609375 482.017578125 38.609375C462.642578125 38.609375 449.564453125 52.05078125 449.564453125 72.091796875C449.564453125 92.1328125 462.642578125 105.453125 482.017578125 105.453125ZM482.017578125 90.982421875C473.359375 90.982421875 467.546875 83.958984375 467.546875 72.091796875C467.546875 60.1640625 473.419921875 53.080078125 482.017578125 53.080078125C490.67578125 53.080078125 496.548828125 60.1640625 496.548828125 72.091796875C496.548828125 83.958984375 490.736328125 90.982421875 482.017578125 90.982421875Z"/></svg></a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#pricing">Pricing</a><a class="b" href="/#contact">Start a project</a></nav>
+</div></header>
+<main id="main">
+<div class="w hero">
+  <p class="crumb"><a href="/">Nivrelo</a> / Playwright Web Automation</p>
+  <div class="top"><div>
+    <h1>Playwright tests for the flows you cannot afford to break</h1>
+    <p class="lead">Sign-up, login, checkout, search. We automate your 10 to 15 most important flows in your own repository, so each change is checked before your customers see it.</p>
+    <div class="acts"><a class="b" href="https://cal.com/nivrelostudio/30min">Book a free 30-minute call</a><a class="b l" href="/#contact">Send a short brief</a></div>
+  </div><svg class="art" viewBox="0 0 312 320" role="img" aria-label="A browser window with four user flows, each one passed"><rect x="2" y="12" width="308" height="296" rx="20" fill="#fff" stroke="#d5d6e0" stroke-width="1.5"/><path d="M2 54H310" stroke="#e4e5ec" stroke-width="1.5"/><circle cx="24" cy="33" r="5" fill="#dfdfe9"/><circle cx="40" cy="33" r="5" fill="#dfdfe9"/><circle cx="56" cy="33" r="5" fill="#dfdfe9"/><rect x="78" y="22" width="212" height="22" rx="11" fill="#f1f1f6"/><rect x="22" y="72" width="268" height="36" rx="11" fill="#f6f6f9"/><text x="38" y="95" class="t s">Sign up</text><circle cx="268" cy="90" r="10" fill="#ff9f1c"/><path d="M263.5 90.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="118" width="268" height="36" rx="11" fill="#f6f6f9"/><text x="38" y="141" class="t s">Log in</text><circle cx="268" cy="136" r="10" fill="#ff6fa3"/><path d="M263.5 136.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="164" width="268" height="36" rx="11" fill="#f6f6f9"/><text x="38" y="187" class="t s">Search</text><circle cx="268" cy="182" r="10" fill="#2ee6c5"/><path d="M263.5 182.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="210" width="268" height="36" rx="11" fill="#f6f6f9"/><text x="38" y="233" class="t s">Check out</text><circle cx="268" cy="228" r="10" fill="#a78bff"/><path d="M263.5 228.5l3 3.2 6-6.6" fill="none" stroke="#0e1020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="156" y="284" class="n">4 of 4 flows passed</text></svg></div>
+  <dl class="facts"><div><dt>Price</dt><dd>From ₹25,000</dd></div><div><dt>First step</dt><dd>10 to 15 scenarios</dd></div><div><dt>Time</dt><dd>1 to 2 weeks</dd></div></dl>
+</div>
+<section><div class="w">
+  <h2>Tests your team can read</h2>
+  <p>A good test reads like the thing a user does. This one comes from our public showcase project, which you can open and run yourself.</p>
+  <div class="codes one"><figure><figcaption>Playwright, TypeScript</figcaption><pre tabindex="0" aria-label="Playwright, TypeScript example"><code>test('items can be removed from the cart page', async ({ seedCart, cartPage }) =&gt; {
+  await seedCart(PRODUCTS.backpack, PRODUCTS.bikeLight);
+  await cartPage.goto();
+  await expect(cartPage.items).toHaveCount(2);
+  …
+});</code></pre></figure></div>
+  <p style="margin-top:18px"><a href="https://github.com/Nandha-Kumaran/Veyra-Playwright-WebProject">See the full project on GitHub</a></p>
+</div></section>
+<section><div class="w">
+  <h2>What is in your repository at the end</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What is in your repository at the end"><table><thead><tr><th scope="col">You get</th><th scope="col">What it is for</th></tr></thead><tbody><tr><th scope="row">10 to 15 working tests</th><td>Your key flows, checked in Chromium, Firefox and WebKit</td></tr><tr><th scope="row">Page objects and fixtures</th><td>When a screen changes, you fix it in one place</td></tr><tr><th scope="row">Reports with screenshots</th><td>See what failed without running anything again</td></tr><tr><th scope="row">Documentation</th><td>A new developer can add a test on the first day</td></tr><tr><th scope="row">A final demo</th><td>We walk your team through the suite</td></tr></tbody></table></div>
+</div></section>
+<section><div class="w">
+  <h2>From the first call to a running suite</h2>
+  <ol class="st"><li><div><b>Scoping call</b><small>30 minutes. Free</small></div><p>We look at your product, your current tests and how you release, then send a fixed quote for the agreed scope.</p></li><li><div><b>Proof of concept</b><small>1 to 2 weeks. From ₹25,000</small></div><p>We automate 10 to 15 of your key scenarios in your own repository, so you see it working on your product before you commit to more.</p></li><li><div><b>Framework and coverage</b><small>3 to 10 weeks. Quoted after the proof of concept</small></div><p>We grow the framework and the coverage, wire it into your CI/CD and hand over documentation and training, so your team can own it.</p></li><li><div><b>Maintenance</b><small>Monthly. From ₹15,000 a month</small></div><p>We keep the suite green as your product changes, with script fixes, new tests, regression runs and a monthly report.</p></li></ol>
+</div></section>
+<section><div class="w">
+  <h2>Is this the right time for you?</h2>
+  <div class="two"><div><h3>A good time to start</h3><ul><li>You release every week or more, and somebody clicks through the same screens each time</li><li>A bug reached customers in a flow that used to work</li><li>You are hiring a tester and want a suite ready for them</li></ul></div><div><h3>Better to wait, or to choose something else</h3><ul><li>The main screens still change every few days. Start when they settle</li><li>You need load or security tests. We do not offer those, and will say so</li><li>You need tests for an app store app. See our Appium page</li></ul></div></div>
+</div></section>
+<section><div class="w">
+  <h2>Questions clients ask</h2>
+  <div class="qs"><details><summary>Who owns the tests?</summary><p>You do. Once the project is paid, the test code, reports and documents are yours, in your repository.</p></details><details><summary>Do you need access to our production system?</summary><p>No. We work only in your test environment, with test accounts, and keep passwords out of the code.</p></details><details><summary>What if tests start to fail after you leave?</summary><p>For 30 days after you accept the project, we fix anything that does not meet the agreed criteria at no charge. After that your team can own the suite, or you can take a monthly plan.</p></details><details><summary>Can you add the tests to our CI?</summary><p>Yes. We set up GitHub Actions, Jenkins or GitLab CI, so that the suite runs on every pull request.</p></details></div>
+</div></section>
+<div class="w"><div class="end">
+  <h2>Talk to the person who does the work</h2>
+  <p>Nandha founded Nivrelo, takes the call and builds the tests. You get a fixed quote for an agreed scope, and the call is free.</p>
+  <div class="acts"><a class="b" href="https://cal.com/nivrelostudio/30min">Book a free 30-minute call</a><a class="b l" href="mailto:nivrelostudio@gmail.com">nivrelostudio@gmail.com</a></div>
+</div></div>
+</main>
+<footer><div class="w"><span>&copy; 2026 Nivrelo</span><a href="/">Home</a><a href="/selenium-to-playwright/">Selenium to Playwright Migration</a><a href="/appium-mobile-testing/">Appium Mobile Automation</a><a href="/#pricing">All prices</a></div></footer>
+</body>
+</html>

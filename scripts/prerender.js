@@ -12,6 +12,7 @@
     - the canonical link, link preview tags and structured data (JSON-LD) in the <head>
     - llms.txt, a plain summary of Nivrelo for AI assistants
     - robots.txt and sitemap.xml
+    - the service pages (the text is in scripts/service-pages.js)
 
   Run it after editing the data in index.html:
     node scripts/prerender.js
@@ -22,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
+const { writeServicePages } = require('./service-pages');
 
 const root = path.resolve(__dirname, '..');
 const indexFile = path.join(root, 'index.html');
@@ -173,7 +175,7 @@ function headBlock(out, site) {
   ].join('\n');
 }
 
-function llmsTxt(out, site) {
+function llmsTxt(out, site, services) {
   const d = out.data;
   const tagText = t => (t[0] === '$' ? t.slice(1) : t);
   const L = [];
@@ -189,6 +191,9 @@ function llmsTxt(out, site) {
     p.items.forEach(s => L.push(`- **${s.t}**: ${s.d} (${s.tags.map(tagText).join(', ')})`));
     L.push('');
   });
+  L.push('## Service pages', '');
+  services.forEach(s => L.push(`- [${s.name}](${s.url}): ${s.desc}`));
+  L.push('');
   L.push('## Work', '', 'Each project is labelled as client work or as one of our own showcase projects, which we build in public.', '');
   d.cases.forEach(c => {
     L.push(`### ${c.t}`, '', `${c.client ? 'Client project' : 'Our own showcase project'}. Status: ${c.status}.`, '', c.d, '');
@@ -245,10 +250,11 @@ function llmsTxt(out, site) {
   for (const [key, html] of Object.entries(out.html)) src = between(src, key, html);
   fs.writeFileSync(indexFile, src);
 
-  fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt(out, site));
+  const services = writeServicePages(root, out.data, site);
+  fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt(out, site, services));
   fs.writeFileSync(path.join(root, 'robots.txt'), `# Search engines and AI assistants are welcome to read this site.\nUser-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`);
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[site, ...services.map(s => s.url)].map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
-  console.log(`Updated index.html, llms.txt, robots.txt and sitemap.xml for ${site}`);
+  console.log(`Updated index.html, the service pages, llms.txt, robots.txt and sitemap.xml for ${site}`);
 })().catch(e => { console.error(e.message || e); process.exit(1); });

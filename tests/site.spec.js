@@ -131,3 +131,45 @@ test('the FAQ says who does the work', async ({ page }) => {
   await expect(item.locator('.ans')).toContainText('Nandha');
   await expect(item.locator('.ans')).toBeVisible();
 });
+
+const servicePages = {
+  'selenium-to-playwright': 'Selenium to Playwright Migration',
+  'playwright-testing': 'Playwright Web Automation',
+  'appium-mobile-testing': 'Appium Mobile Automation'
+};
+
+for (const [slug, service] of Object.entries(servicePages)) {
+  test(`the ${slug} page works on its own`, async ({ page, request }) => {
+    const res = await page.goto(`/${slug}/`);
+    expect(res.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+
+    const summary = await (await request.get('/llms.txt')).text();
+    const [, price] = summary.match(new RegExp(`\\*\\*${service}\\*\\*:.*(From ₹[\\d,]+)`));
+    await expect(page.locator('.facts')).toContainText(price);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact));
+    expect(serious.map(v => `${v.id}: ${v.nodes.slice(0, 5).map(n => n.target).join(', ')}`)).toEqual([]);
+
+    // Links to the main page must point at a section that is really there.
+    const hrefs = await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(a => a.getAttribute('href')))]);
+    const home = await (await request.get('/')).text();
+    for (const href of hrefs) {
+      const [target, id] = href.split('#');
+      expect((await request.get(target)).status(), href).toBe(200);
+      if (id) expect(home, href).toContain(`id="${id}"`);
+    }
+  });
+}
+
+test('a service on the main page leads to its own page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#ptabs button').filter({ hasText: 'Migrate' }).click();
+  await page.locator('#svl').getByRole('link', { name: /How it works for Selenium/ }).click();
+  await expect(page).toHaveURL(/\/selenium-to-playwright\/$/);
+  await expect(page.locator('h1')).toContainText('Selenium to Playwright');
+});
