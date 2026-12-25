@@ -50,8 +50,9 @@
   <p>We test an assistant that answers messages on WhatsApp. It is a demo for a made-up business, and only people we invite can use it.</p>
   <ul>
     <li>Meta delivers the messages and gives us your phone number or WhatsApp user ID and your text.</li>
-    <li>An AI model on our own computer reads the text. We don't send it to another AI company.</li>
-    <li>We save a booking only after you confirm it: your name, phone number and class. We also save messages that the assistant could not answer.</li>
+    <li>The assistant runs on Cloudflare. An AI model there, Google's open Gemma 4 model, reads the text. Cloudflare says that it doesn't keep the text after the answer and doesn't train AI models with it.</li>
+    <li>We save a booking only after you confirm it: your name, phone number and class. We also save messages that the assistant passes to the owner, such as health questions and questions it could not answer, with your phone number or WhatsApp user ID. This data is stored at Cloudflare until you ask us to delete it or the demo ends.</li>
+    <li>An unfinished chat is kept so that the assistant can continue it: its last reply and the booking details so far. After a day without messages from you, it is deleted the next time anyone writes to the assistant.</li>
   </ul>
 </div></section>
 <section><div class="w">
