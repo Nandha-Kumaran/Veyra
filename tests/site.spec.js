@@ -18,6 +18,12 @@ test('the page loads with one main heading and no script errors', async ({ page 
   expect(errors).toEqual([]);
 });
 
+test('Google Search Console can verify the site', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  const head = html.slice(0, html.indexOf('</head>'));
+  expect(head).toContain('<meta name="google-site-verification" content="x8r9-O3qNhtjzcSa9Kl-n6mUTLcB2wi9mgGdlyoZxho">');
+});
+
 test('the page does not scroll sideways', async ({ page }) => {
   await page.goto('/');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
