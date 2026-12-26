@@ -185,3 +185,44 @@ test('The privacy page says how to have details deleted', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy');
   await expect(page.locator('#delete').getByRole('link', { name: 'nivrelostudio@gmail.com' })).toHaveAttribute('href', 'mailto:nivrelostudio@gmail.com');
 });
+
+test('the AI workspaces page works on its own', async ({ page, request }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/ai-workspaces/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect(errors).toEqual([]);
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact));
+  expect(serious.map(v => `${v.id}: ${v.nodes.slice(0, 5).map(n => n.target).join(', ')}`)).toEqual([]);
+
+  const home = await (await request.get('/')).text();
+  const hrefs = await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(a => a.getAttribute('href')))]);
+  for (const href of hrefs) {
+    const [target, id] = href.split('#');
+    expect((await request.get(target)).status(), href).toBe(200);
+    if (id) expect(home, href).toContain(`id="${id}"`);
+  }
+});
+
+test('the example workspace takes changes and approvals', async ({ page }) => {
+  await page.goto('/ai-workspaces/');
+  const app = page.locator('#app');
+  await app.getByRole('button', { name: /Chairs for a café/ }).click();
+  await app.getByRole('button', { name: 'Offer 5% off' }).click();
+  await expect(app.locator('.draft')).toContainText('₹51,300');
+  await app.getByRole('button', { name: 'Approve and send' }).click();
+  await expect(app.locator('#log li').first()).toHaveText('Sent the quote to Arun, approved by you');
+  await expect(app.locator('#count')).toHaveText('2 drafts wait for you');
+  for (const yes of ['Approve and send', 'Approve the order']) {
+    await app.getByRole('button', { name: 'Open the next draft' }).click();
+    await app.getByRole('button', { name: yes }).click();
+  }
+  await expect(app.locator('#count')).toHaveText('Nothing waits for you');
+  await app.getByRole('button', { name: 'Start again' }).click();
+  await expect(app.locator('#count')).toHaveText('3 drafts wait for you');
+});
