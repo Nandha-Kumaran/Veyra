@@ -13,6 +13,7 @@ The website for Nivrelo, a test automation consultancy. We build Playwright and 
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen icons for iPhone and Android. |
 | `site.webmanifest` | Tells phones the site's name, colours and icons. |
 | `selenium-to-playwright/`, `playwright-testing/`, `appium-mobile-testing/` | One page for each service that clients search for by name. The text is in `scripts/service-pages.js` and the styles in `css/service.css`. Don't edit the HTML by hand. |
+| `ai-workspaces/` | The page about AI-enabled workspaces, with a scripted example that visitors can try. Edit the HTML by hand; its styles are in `css/workspaces.css`. The main page and the sitemap don't link to it yet. |
 | `404.html` | The page for a broken link: the symbol's parts drift apart around a failed test. Cloudflare Pages serves it, with a 404 status, for any address that doesn't exist. |
 | `js/nx-hero.js` | The 3D symbol at the top of the page (three.js, built from `scripts/hero3d/`). Without WebGL, with reduced motion or without JavaScript, the page shows a still image and a plain list of the four groups instead. |
 | `img/` | The EN Mathura logo, shown on its Work card, and in `img/nx/` still images of the 3D symbol for the top of the page and the 404 page. |
