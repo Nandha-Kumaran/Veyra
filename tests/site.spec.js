@@ -216,3 +216,24 @@ test('The privacy page says how to have details deleted', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy');
   await expect(page.locator('#delete').getByRole('link', { name: 'nivrelostudio@gmail.com' })).toHaveAttribute('href', 'mailto:nivrelostudio@gmail.com');
 });
+
+test('partner programs show only when one is listed', async ({ page }) => {
+  await page.goto('/');
+  const listed = await page.locator('#partners a').count();
+  expect(await page.locator('#partners').innerText()).toMatch(listed ? /Partner programs/i : /^\s*$/);
+
+  // The same page with one made-up partner, to check how the row will look and work.
+  await page.route('/', async route => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace(/const partners=\[.*?\];/s, "const partners=[{n:'Example Co',level:'Test Partner',url:'https://example.com/partners'}];");
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto('/');
+  await expect(page.locator('#partners a')).toHaveCount(1);
+  await expect(page.locator('#partners a')).toHaveAttribute('href', 'https://example.com/partners');
+  await expect(page.locator('#partners a')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page }).include('#partners').withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(violations.map(v => v.id)).toEqual([]);
+});

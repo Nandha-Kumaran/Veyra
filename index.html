@@ -160,6 +160,12 @@ button{font:inherit}
 .mqt span{display:flex;align-items:center;gap:44px;padding-right:44px;font:500 clamp(20px,2.4vw,30px)/1.1 var(--disp);letter-spacing:-.03em;white-space:nowrap;color:var(--mute)}
 .mqt span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad)}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* partner programs */
+.ptn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;padding:28px max(5vw,16px) 0}
+.ptn ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.ptn a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink);font:500 16px var(--disp);text-decoration:none}
+.ptn a:hover{border-color:rgba(14,16,32,.3)}
+.ptn a span{color:var(--mute)}
 /* practices + services */
 .shead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .shead h2{max-width:22ch}
@@ -873,6 +879,8 @@ footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) max(5vw,16p
 
 <div class="mq" aria-label="Tools we work with"><div class="mqt" id="mqt"><!--pre:mqt--><span>Playwright</span><span>Selenium</span><span>Appium</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>JUnit</span><span>Allure</span><span>GitHub Actions</span><span>Jenkins</span><span>GitLab CI</span><span>Docker</span><span>Android</span><span>iOS</span><span aria-hidden="true" style="display:contents"><span>Playwright</span><span>Selenium</span><span>Appium</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>JUnit</span><span>Allure</span><span>GitHub Actions</span><span>Jenkins</span><span>GitLab CI</span><span>Docker</span><span>Android</span><span>iOS</span></span><!--/pre:mqt--></div></div>
 
+<div id="partners"><!--pre:partners--><!--/pre:partners--></div>
+
 <section class="band" id="services">
   <div class="wrap">
     <div class="shead rv"><span class="kick">Services</span><h2>Everything it takes to automate your testing, and keep it green.</h2><p class="note">Pick a group, then hover or tap a service.</p></div>
@@ -1081,6 +1089,9 @@ const FORMSPREE_ID='xbgoeopk';   // the code after formspree.io/f/ for the websi
 const CAL_LINK='nivrelostudio/30min';       // the part after cal.com/, for example 'yourname/intro-call'
 const EMAIL='nivrelostudio@gmail.com';          // business email shown under the form and in the footer (also change the copy in the footer's id="fcontact" line, which readers without JavaScript see)
 const LINKEDIN='https://www.linkedin.com/in/nandhasurya/';  // LinkedIn link shown in the footer (also change the copy in the footer's id="fcontact" line, which readers without JavaScript see)
+// Partner programs that have accepted Nivrelo in writing. Never add one that is only applied for.
+// Example: {n:'Company',level:'the exact title they gave us',url:'https://their-page-that-shows-it'}. While this is empty, the page shows nothing.
+const partners=[];
 const SITE='nivrelostudio.com';  // the site's address, used in the Ask an AI questions
 {
 const $=id=>document.getElementById(id);
@@ -1161,6 +1172,7 @@ const tagH=t=>t.map(x=>x[0]==='$'?`<span class="price">${esc(x.slice(1))}</span>
 
 /* ---------- practices + services ---------- */
 let tabI=0,svOn=0;
+if(partners.length)$('partners').innerHTML=`<div class="ptn"><span class="kick">Partner programs</span><ul>${partners.map(p=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.n)}<span>${esc(p.level)}</span></a></li>`).join('')}</ul></div>`;
 $('ptabs').innerHTML=practices.map((p,i)=>`<button type="button" role="tab" id="pt${i}" aria-selected="${i===tabI}" aria-controls="sv" data-i="${i}">${p.n}<sup>${pad2(p.items.length)}</sup></button>`).join('');
 const setSvc=(i,toggle)=>{const lis=$$('#svl>li'),pvs=$$('#svp .pv');if(toggle&&i===svOn&&innerWidth<=900)i=-1;svOn=i;
   lis.forEach((li,j)=>{li.classList.toggle('on',j===i);li.querySelector('.svr').setAttribute('aria-expanded',String(j===i))});
@@ -1338,7 +1350,7 @@ $('faql').innerHTML=faq.map((f,i)=>`<div class="qa${i?'':' open'}"><button type=
 $('faql').addEventListener('click',e=>{const b=e.target.closest('.qa>button');if(!b)return;const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
 const q=encodeURIComponent('Please read https://'+SITE+' and tell me what Nivrelo does, what their test automation services cost and how they make sure the tests are reliable. I need test automation for my web or mobile app. Would they be a good fit?');
 $('aib').innerHTML=[['ChatGPT',`https://chatgpt.com/?q=${q}`],['Claude',`https://claude.ai/new?q=${q}`],['Perplexity',`https://www.perplexity.ai/search?q=${q}`]].map(a=>`<a href="${a[1]}" target="_blank" rel="noopener" data-cursor="Ask">${a[0]}<span>opens in a new tab &rarr;</span></a>`).join('');
-if(window.__nvPrerender)window.__nvData={practices,cases,procs,pricing,faq,tools,SITE,EMAIL,CAL_LINK};  // read by scripts/prerender.js only
+if(window.__nvPrerender)window.__nvData={practices,partners,cases,procs,pricing,faq,tools,SITE,EMAIL,CAL_LINK};  // read by scripts/prerender.js only
 
 /* ---------- planner + contact ---------- */
 const needSvc={'Web automation':'Playwright Web Automation','Mobile automation':'Appium Mobile Automation','Selenium migration':'Selenium to Playwright Migration','New framework':'Automation Framework Development','CI/CD integration':'CI/CD Integration','AI-assisted tests':'AI-Assisted Test Automation','Maintenance':'Automation Maintenance'};
