@@ -82,3 +82,7 @@ footer a{color:var(--mute);padding-block:6px}
   ol.st p{grid-column:2}
   header nav a:not(.b){display:none}
 }
+.plain{max-width:66ch;margin-top:18px;padding-left:20px}
+.plain li{margin-top:8px}
+.scroll+p,.codes+p,p+p{margin-top:18px}
+p code{font:.9em var(--mono)}

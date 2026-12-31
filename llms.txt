@@ -1,6 +1,6 @@
 # Nivrelo
 
-> Nivrelo is a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and maintain your tests every month.
+> Nivrelo Studio is a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and maintain your tests every month.
 
 We automate your testing so you can ship with confidence.
 
@@ -44,6 +44,11 @@ Monthly plans that keep your suite green as your product changes.
 - [Selenium to Playwright Migration](https://nivrelostudio.com/selenium-to-playwright/): We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.
 - [Playwright Web Automation](https://nivrelostudio.com/playwright-testing/): We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.
 - [Appium Mobile Automation](https://nivrelostudio.com/appium-mobile-testing/): We build Appium test suites in Java for Android and iOS apps, run on emulators, real devices or a device cloud. Published prices, fixed quotes.
+
+## Guides
+
+- [What test automation costs](https://nivrelostudio.com/test-automation-cost/): What it costs to automate your web or mobile tests, with our published prices from ₹25,000, what moves the price, and what to ask before you sign.
+- [What a Selenium migration costs](https://nivrelostudio.com/selenium-to-playwright-cost/): What it costs to move a Selenium suite to Playwright, with our prices from ₹40,000, and a short script that shows how big your own migration is.
 
 ## Work
 
