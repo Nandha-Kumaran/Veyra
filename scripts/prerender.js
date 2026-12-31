@@ -68,6 +68,7 @@ async function readPage() {
         html: {
           mqt: clean($('mqt').innerHTML),
           mmg: clean($('mmg').innerHTML),
+          partners: d.partners.length ? clean($('partners').innerHTML) : '',
           ptabs: clean($('ptabs').innerHTML),
           // The page shows one practice at a time. The static copy lists all of them.
           svl: d.practices.map(p => `<li class="svs"><h3>${esc(p.n)}</h3><p>${esc(p.blurb)}</p><ul>${p.items.map(s => `<li><b>${esc(s.t)}</b>: ${esc(s.d)} <span class="note">(${s.tags.map(tagText).map(esc).join(', ')})</span></li>`).join('')}</ul></li>`).join(''),
@@ -194,6 +195,11 @@ function llmsTxt(out, site, services, guides) {
     p.items.forEach(s => L.push(`- **${s.t}**: ${s.d} (${s.tags.map(tagText).join(', ')})`));
     L.push('');
   });
+  if (d.partners.length) {
+    L.push('## Partner programs', '');
+    d.partners.forEach(p => L.push(`- ${p.n}: ${p.level} (${p.url})`));
+    L.push('');
+  }
   L.push('## Service pages', '');
   services.forEach(s => L.push(`- [${s.name}](${s.url}): ${s.desc}`));
   L.push('', '## Guides', '');

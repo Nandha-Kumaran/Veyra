@@ -45,6 +45,10 @@ node scripts/prerender.js
 
 It refreshes the static copy, the canonical link, link preview tags and structured data (JSON-LD) in the `<head>`, and `llms.txt`, `robots.txt` and `sitemap.xml`. Running it again with nothing changed leaves the files as they are, apart from the date in the sitemap, so it is safe to run whenever you are unsure.
 
+## Add a partner program
+
+Add a company to `partners` in `index.html` only after it has accepted Nivrelo in writing, with the exact title it gave us and a link to its page. Then run the prerender script. An application that is still open is not a partnership, and a company's logo needs its permission. While the list is empty, the site shows nothing.
+
 ## Test the site
 
 The Playwright tests in `tests/` check links, prices, case studies, the brief form, phone layout and accessibility. They never send a real enquiry. GitHub Actions runs them on every pull request, and every morning against the live site.
