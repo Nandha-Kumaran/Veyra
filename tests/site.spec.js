@@ -172,6 +172,36 @@ for (const [slug, service] of Object.entries(servicePages)) {
   });
 }
 
+test('the main page also answers to the name Nivrelo Studio', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('Nivrelo Studio');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Nivrelo Studio /);
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())['@graph'];
+  for (const type of ['Organization', 'WebSite']) expect([graph.find(n => n['@type'] === type).alternateName].flat()).toContain('Nivrelo Studio');
+});
+
+for (const slug of ['test-automation-cost', 'selenium-to-playwright-cost']) {
+  test(`the ${slug} guide works on its own and is easy to find`, async ({ page, request }) => {
+    const res = await page.goto(`/${slug}/`);
+    expect(res.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    expect(await page.locator('main').innerText()).not.toMatch(/undefined|NaN/);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact));
+    expect(serious.map(v => `${v.id}: ${v.nodes.slice(0, 5).map(n => n.target).join(', ')}`)).toEqual([]);
+
+    // Every link inside the site opens, and the guide is linked from the main page and the sitemap.
+    const hrefs = await page.locator('a[href^="/"]').evaluateAll(links => [...new Set(links.map(a => a.getAttribute('href').split('#')[0]))]);
+    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+    expect(await (await request.get('/')).text()).toContain(`href="${slug}/"`);
+    expect(await (await request.get('/sitemap.xml')).text()).toContain(`/${slug}/</loc>`);
+  });
+}
+
 test('a service on the main page leads to its own page', async ({ page }) => {
   await page.goto('/');
   await page.locator('#ptabs button').filter({ hasText: 'Migrate' }).click();

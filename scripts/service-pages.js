@@ -5,6 +5,7 @@
 */
 const fs = require('fs');
 const path = require('path');
+const { guideLinks } = require('./guide-links');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -215,6 +216,47 @@ function drawing(slug) {
   return `<svg class="art" viewBox="0 0 312 320" role="img" aria-label="${label}">${body.replace(/\n\s+/g, '')}</svg>`;
 }
 
+// The head, header and footer that every page written by a script shares.
+function frame(o) {
+  return `<!DOCTYPE html>
+<!-- Written by ${o.source}. Edit the text there, then run: node scripts/prerender.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.desc)}">
+<link rel="canonical" href="${o.url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivrelo">
+<meta property="og:url" content="${o.url}">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:image" content="${o.site}icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f6f9">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/service.css">
+<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header><div class="w">
+  <a class="logo" href="/" aria-label="Nivrelo home">${o.logo}</a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#pricing">Pricing</a><a class="b" href="/#contact">Start a project</a></nav>
+</div></header>
+<main id="main">${o.main}</main>
+<footer><div class="w"><span>&copy; 2026 Nivrelo Studio</span><a href="/">Home</a>${o.others}<a href="/#pricing">All prices</a></div></footer>
+</body>
+</html>
+`;
+}
+
 function pageHtml(p, d, site, logo) {
   const url = `${site}${p.slug}/`;
   const svc = d.practices.flatMap(x => x.items).find(s => s.t === p.service);
@@ -231,40 +273,8 @@ function pageHtml(p, d, site, logo) {
     ],
   };
   const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const others = pages.filter(o => o !== p).map(o => `<a href="/${o.slug}/">${esc(o.service)}</a>`).join('');
-  return `<!DOCTYPE html>
-<!-- Written by scripts/service-pages.js. Edit the text there, then run: node scripts/prerender.js -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.title)}</title>
-<meta name="description" content="${esc(p.desc)}">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nivrelo">
-<meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(p.title)}">
-<meta property="og:description" content="${esc(p.desc)}">
-<meta property="og:image" content="${site}icon-512.png">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f6f6f9">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/service.css">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header><div class="w">
-  <a class="logo" href="/" aria-label="Nivrelo home">${logo}</a>
-  <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#pricing">Pricing</a><a class="b" href="/#contact">Start a project</a></nav>
-</div></header>
-<main id="main">
+  const others = pages.filter(o => o !== p).map(o => `<a href="/${o.slug}/">${esc(o.service)}</a>`).join('') + guideLinks;
+  return frame({ title: p.title, desc: p.desc, url, site, logo, ld, others, source: 'scripts/service-pages.js', main: `
 <div class="w hero">
   <p class="crumb"><a href="/">Nivrelo</a> / ${esc(p.service)}</p>
   <div class="top"><div>
@@ -301,16 +311,14 @@ function pageHtml(p, d, site, logo) {
   <p>Nandha founded Nivrelo, takes the call and builds the tests. You get a fixed quote for an agreed scope, and the call is free.</p>
   <div class="acts"><a class="b" href="https://cal.com/${esc(d.CAL_LINK)}">Book a free 30-minute call</a><a class="b l" href="mailto:${esc(d.EMAIL)}">${esc(d.EMAIL)}</a></div>
 </div></div>
-</main>
-<footer><div class="w"><span>&copy; 2026 Nivrelo</span><a href="/">Home</a>${others}<a href="/#pricing">All prices</a></div></footer>
-</body>
-</html>
-`;
+` });
 }
+
+const readLogo = root => fs.readFileSync(path.join(root, '404.html'), 'utf8').match(/<a class="logo"[^>]*>(<svg[\s\S]*?<\/svg>)/)[1];
 
 // Writes one folder for each page, and returns the addresses for sitemap.xml and llms.txt.
 function writeServicePages(root, data, site) {
-  const logo = fs.readFileSync(path.join(root, '404.html'), 'utf8').match(/<a class="logo"[^>]*>(<svg[\s\S]*?<\/svg>)/)[1];
+  const logo = readLogo(root);
   const linked = data.practices.flatMap(x => x.items).filter(s => s.page).map(s => s.page).sort();
   const expected = pages.map(p => `${p.slug}/`).sort();
   if (linked.join() !== expected.join()) throw new Error(`The "page" fields in index.html (${linked}) don't match the service pages (${expected})`);
@@ -321,4 +329,4 @@ function writeServicePages(root, data, site) {
   });
 }
 
-module.exports = { writeServicePages };
+module.exports = { writeServicePages, frame, esc, readLogo, serviceLinks: () => pages.map(o => `<a href="/${o.slug}/">${esc(o.service)}</a>`).join('') };
