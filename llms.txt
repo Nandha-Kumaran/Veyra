@@ -4,7 +4,7 @@
 
 We automate your testing so you can ship with confidence.
 
-- Website: https://nivrelo.pages.dev/
+- Website: https://nivrelostudio.com/
 - Email: nivrelostudio@gmail.com
 - Book a free 30-minute call: https://cal.com/nivrelostudio/30min
 - Founded in 2026. We do test automation and only that.
@@ -41,9 +41,9 @@ Monthly plans that keep your suite green as your product changes.
 
 ## Service pages
 
-- [Selenium to Playwright Migration](https://nivrelo.pages.dev/selenium-to-playwright/): We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.
-- [Playwright Web Automation](https://nivrelo.pages.dev/playwright-testing/): We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.
-- [Appium Mobile Automation](https://nivrelo.pages.dev/appium-mobile-testing/): We build Appium test suites in Java for Android and iOS apps, run on emulators, real devices or a device cloud. Published prices, fixed quotes.
+- [Selenium to Playwright Migration](https://nivrelostudio.com/selenium-to-playwright/): We move your Selenium suite to Playwright in stages, with both suites running side by side, so you never lose coverage. Fixed quotes after a free call.
+- [Playwright Web Automation](https://nivrelostudio.com/playwright-testing/): We build Playwright test suites in your own repository: 10 to 15 key flows in 1 to 2 weeks, running on every pull request. Published prices.
+- [Appium Mobile Automation](https://nivrelostudio.com/appium-mobile-testing/): We build Appium test suites in Java for Android and iOS apps, run on emulators, real devices or a device cloud. Published prices, fixed quotes.
 
 ## Work
 
@@ -233,4 +233,4 @@ A mix of client work and our own showcase projects, and each card says which it 
 
 ## Contact
 
-Send a brief at https://nivrelo.pages.dev/#contact or email nivrelostudio@gmail.com. We reply within one working day.
+Send a brief at https://nivrelostudio.com/#contact or email nivrelostudio@gmail.com. We reply within one working day.

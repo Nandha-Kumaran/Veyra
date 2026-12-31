@@ -2,7 +2,7 @@
 
 The website for Nivrelo, a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites to Playwright, set up frameworks and CI/CD, and maintain tests on monthly plans.
 
-> **Status: live** at [nivrelo.pages.dev](https://nivrelo.pages.dev). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). In December 2026 the site moved to test automation only, with published prices. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
+> **Status: live** at [nivrelostudio.com](https://nivrelostudio.com). The brief form sends through Formspree and Book a call uses Cal.com. The Work section shows a client project and two showcase projects we build in public, each labelled as such. Search engines and AI assistants can read every section without running the page script (see [Keep the page readable for AI assistants](#keep-the-page-readable-for-ai-assistants)). In December 2026 the site moved to test automation only, with published prices. The studio was renamed from VEYRA to Nivrelo in November 2026. The site address and the contact email (nivrelostudio@gmail.com) use the new name. The Cal.com link and repository names still use the old name until they move.
 
 ## What's in this repository
 
@@ -52,14 +52,14 @@ The Playwright tests in `tests/` check links, prices, case studies, the brief fo
 cd tests
 npm ci && npx playwright install chromium
 npm test                                       # this folder's files
-BASE_URL=https://nivrelo.pages.dev npm test    # the live site
+BASE_URL=https://nivrelostudio.com npm test    # the live site
 ```
 
 ## Deploy on Cloudflare Pages
 
 1. In the Cloudflare dashboard, create a Pages project and connect it to this repository.
 2. Set the framework preset to **None**, leave the build command empty and set the build output directory to `/`.
-3. Every push to `main` then redeploys the site at `<project-name>.pages.dev`.
+3. Every push to `main` then redeploys the site at `<project-name>.pages.dev` and at nivrelostudio.com, its custom domain.
 
 ## Brand
 
@@ -74,7 +74,7 @@ BASE_URL=https://nivrelo.pages.dev npm test    # the live site
 - [x] Add the favicon and app icons.
 - [x] Add the LinkedIn link (`LINKEDIN` in `index.html`, shown in the footer). It points to the founder's profile until there is a company page.
 - [x] Switch the contact email to the Nivrelo address (`EMAIL` in `index.html`).
-- [x] Move the site to nivrelo.pages.dev (`SITE` in `index.html`, which the Ask an AI buttons use).
+- [x] Move the site to nivrelostudio.com (`SITE` in `index.html`, which the Ask an AI buttons use).
 - [ ] Move the booking link to a Nivrelo Cal.com address, then update `CAL_LINK` in `index.html`.
 - [x] Make every section readable for search engines and AI assistants (static copy, structured data, `llms.txt`, `robots.txt`, `sitemap.xml`).
 - [ ] Add a 1200 x 630 link preview image. Link previews use the app icon until then.
